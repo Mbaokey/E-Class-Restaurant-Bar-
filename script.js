@@ -153,7 +153,7 @@ contactForm.addEventListener("submit", async event => {
       subject: String(formData.get("subject") || "").trim(),
       message: String(formData.get("message") || "").trim(),
       status: "New message",
-      createdAt: new Date().toISOString()
+      created_at: new Date().toISOString()
     }),
     "Thank you. Your message has been sent successfully."
   );
@@ -183,7 +183,7 @@ reviewForm.addEventListener("submit", async event => {
       rating: Number(formData.get("rating")),
       review: String(formData.get("review") || "").trim(),
       status: "Pending review",
-      createdAt: new Date().toISOString()
+      created_at: new Date().toISOString()
     }),
     "Thank you for sharing your experience. Your review has been submitted for approval."
   );
