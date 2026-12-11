@@ -93,19 +93,21 @@ if ("IntersectionObserver" in window) {
 /* FOOTER YEAR */
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 
+/* SUPABASE CONFIGURATION */
+const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 /* DATABASE HELPER */
 async function saveToDatabase(collectionName, data) {
-  if (!window.TAADB || typeof TAADB.collection !== "function") {
-    throw new Error("The database service is not available. Please check your platform setup.");
+  const { error } = await supabase
+    .from(collectionName)
+    .insert(data);
+
+  if (error) {
+    throw new Error(error.message);
   }
-
-  const collection = TAADB.collection(collectionName);
-
-  if (!collection || typeof collection.add !== "function") {
-    throw new Error("The " + collectionName + " collection is not configured for submissions.");
-  }
-
-  return await collection.add(data);
 }
 
 /* FORM SUBMISSION HELPER */
