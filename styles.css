@@ -341,6 +341,13 @@ button {
   display: block;
   object-fit: cover;
   border-radius: inherit;
+  animation: none;
+  transition: none;
+}
+
+.about-visual img {
+  animation: none;
+  transition: none;
 }
 
 .floating-label {
