@@ -20,7 +20,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 100px;
 }
 
@@ -814,6 +814,9 @@ button {
 }
 
 .review-layout {
+  position: relative;
+  top: auto;
+  left: auto;
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(320px, .8fr);
   grid-template-areas:
