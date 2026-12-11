@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b78">
+<meta name="description" content="E-Class Restaurant and Bar – delicious meals, refreshing drinks and a memorable dining experience.">
+<title>E-Class Restaurant & Bar</title>
+
+<!-- Link CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>Welcome to E-Class Restaurant & Bar</span>
+    <span>Good Food • Great Service • Memorable Moments</span>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-mark">E</div>
+      <div class="logo-text">
+        <strong>E-CLASS RESTAURANT</strong>
+        <span>AND BAR</span>
+      </div>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Our Menu</a></li>
+      <li><a href="#order-history">Order History</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button type="button" class="cart-pill" data-taa-cart>
+  🛒 Cart <span data-taa-cart-count>0</span>
+</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-tag">WELCOME TO E-CLASS</span>
+      <h1 aria-label="Great Food. Great Moments."><span id="heroTypingFirst"></span><br><span id="heroTypingSecond"></span><span class="typing-cursor" aria-hidden="true"></span></h1>
+      <p class="hero-copy">Discover delicious meals, refreshing drinks and a welcoming atmosphere. Whether you are joining us for breakfast, lunch, dinner or a special celebration, we are ready to make your visit memorable.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-light">Explore Our Menu →</a>
+      </div>
+      <div class="hero-points">
+        <span>✓ Delicious meals</span>
+        <span>✓ Friendly service</span>
+        <span>✓ Memorable moments</span>
+      </div>
+    </div>
+  <div class="hero-visual">
+  <div class="hero-food">
+    <img src="images/special-fried-rice.jpg" alt="Special fried rice">
+  </div>
+
+  <div class="floating-label label-one">🍽️ Freshly prepared</div>
+  <div class="floating-label label-two">⭐ Made with care</div>
+</div> 
+  </div>
+</section>
+
+<section class="highlights">
+  <div class="container highlight-grid">
+    <div class="highlight"><div class="highlight-icon">🍛</div><div><strong>Delicious Food</strong><span>Meals for every taste</span></div></div>
+    <div class="highlight"><div class="highlight-icon">🥤</div><div><strong>Refreshing Drinks</strong><span>A drink for every moment</span></div></div>
+    <div class="highlight"><div class="highlight-icon">🪑</div><div><strong>Comfortable Dining</strong><span>A welcoming atmosphere</span></div></div>
+    <div class="highlight"><div class="highlight-icon">💙</div><div><strong>Friendly Service</strong><span>Guests come first</span></div></div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about-section" id="about">
+  <div class="container about-grid">
+
+    <div class="about-visual reveal">
+      <img src="images/food and drink.png"
+           alt="Fried rice, chicken and refreshing juice on a restaurant table">
+    </div>
+
+    <div class="about-copy reveal">
+
+      <h2>A Place for Great Food and Good Company</h2>
+
+      <p>
+        At E-Class Restaurant & Bar, we believe that good food brings people together.
+        Our goal is to provide a welcoming place where guests can enjoy satisfying meals,
+        refreshing drinks and quality service.
+      </p>
+
+      <p>
+        From everyday meals to special occasions, we want every visit to feel
+        comfortable, enjoyable and worth remembering.
+      </p>
+
+      <ul class="about-list">
+        <li>A variety of meal choices</li>
+        <li>Food and drinks for different occasions</li>
+        <li>A welcoming dining environment</li>
+        <li>Service focused on customer satisfaction</li>
+      </ul>
+
+    </div>
+
+  </div>
+</section>
+
+  
+<section class="section menu-section" id="menu">
+  <div class="container">
+
+    <div class="section-heading">
+      <h2>Place Your Order Now</h2>
+    </div>
+
+    <div class="menu-dropdowns">
+
+      <details class="menu-category" id="hot-starter">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🍗 Hot Starter</h3>
+            <span>Begin your meal with something delicious</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Hot Starter"></div>
+      </details>
+
+      <details class="menu-category" id="breakfast">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🍳 Breakfast</h3>
+            <span>A lovely start to your day</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Breakfast"></div>
+      </details>
+
+      <details class="menu-category" id="dice-spice">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🌶️ Dice &amp; Spice</h3>
+            <span>Flavours to make your day special</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Dice & Spice"></div>
+      </details>
+
+      <details class="menu-category" id="side-dishes">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🍟 Side Dishes</h3>
+            <span>Perfect additions to your meal</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Side Dishes"></div>
+      </details>
+
+      <details class="menu-category" id="cold-starter">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🥗 Cold Starter</h3>
+            <span>Fresh options to start with</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Cold Starter"></div>
+      </details>
+
+      <details class="menu-category" id="italian-corner">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🍝 Italian Corner</h3>
+            <span>Enjoy our Italian-inspired choices</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Italian Corner"></div>
+      </details>
+
+      <details class="menu-category" id="grill">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🔥 Grill</h3>
+            <span>Grilled favourites</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Grill"></div>
+      </details>
+
+      <details class="menu-category" id="continental">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🍽️ Continental</h3>
+            <span>Continental meal selections</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Continental"></div>
+      </details>
+
+      <details class="menu-category" id="special-soup">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🥣 Special Soup</h3>
+            <span>Soups prepared for a satisfying meal</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Special Soup"></div>
+      </details>
+
+      <details class="menu-category" id="nigerian-main-soup">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🍲 Nigerian Main Soup</h3>
+            <span>Enjoy Nigerian soup favourites</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Nigerian Main Soup"></div>
+      </details>
+
+      <details class="menu-category" id="nigerian-main-swallow">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🥘 Nigerian Main Swallow</h3>
+            <span>Traditional Nigerian meal accompaniments</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Nigerian Main Swallow"></div>
+      </details>
+
+      <details class="menu-category" id="drinks">
+        <summary class="category-title">
+          <div class="category-heading-text">
+            <h3>🥤 Drinks</h3>
+            <span>Refreshing drinks for every occasion</span>
+          </div>
+          <span class="category-arrow">⌄</span>
+        </summary>
+        <div class="product-area" data-taa-products data-taa-group="Drinks"></div>
+      </details>
+
+    </div>
+  </div>
+</section>
+  
+  
+   <!-- SHOPPING CART -->
+<section class="cart-section" id="cart-area">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow">Your Selection</span>
+            <h2>Your Shopping Cart</h2>
+            <p>Review your selected meals and check your total.</p>
+        </div>
+
+        <div class="cart-box">
+            <div id="cartItems">
+                <p class="empty-cart">Your cart is empty. Add meals from our menu.</p>
+            </div>
+
+            <div class="cart-total">
+                <h3>Total Amount:</h3>
+                <strong id="cartTotal">₦0</strong>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="checkoutBtn">
+                Proceed to Order
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ORDER HISTORY -->
+<section class="section" id="order-history" style="background:var(--pale)">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">YOUR PREVIOUS ORDERS</span>
+      <h2>Order History</h2>
+      <p>Check the order-history information made available by the restaurant platform.</p>
+    </div>
+    <div class="order-history-box">
+      <h3>My Orders</h3>
+      <p>Your previous orders will appear below when the platform can identify and retrieve them.</p>
+      <div data-taa-orders></div>
+      <div class="review-notice">
+        <strong>Order history note:</strong> This website does not require customer sign-in. If your platform requires a customer identity to retrieve personal order history, it may not display previous orders for unidentified visitors. Guest order lookup must be supported by your platform for history to work without sign-in.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">THE E-CLASS EXPERIENCE</span>
+      <h2>More Than Just a Meal</h2>
+      <p>We want every visit to be about good food, good company and a welcoming atmosphere.</p>
+    </div>
+    <div class="experience-grid">
+      <article class="experience-card reveal"><div class="experience-icon">🍴</div><h3>Variety of Meals</h3><p>Explore a selection of food categories with choices for different tastes and occasions.</p></article>
+      <article class="experience-card reveal"><div class="experience-icon">🥂</div><h3>Drinks and Refreshments</h3><p>Complement your meal with refreshing drinks from our drinks selection.</p></article>
+      <article class="experience-card reveal"><div class="experience-icon">🎉</div><h3>Special Occasions</h3><p>Make room for memorable meals and enjoyable moments with friends and family.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="banner reveal">
+      <div>
+        <span class="eyebrow" style="color:#b9dcff">FRESH FLAVOURS, GREAT MOMENTS</span>
+        <h2>Make Your Next Meal Special</h2>
+        <p>Explore our menu and discover something delicious at E-Class Restaurant & Bar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">OUR GALLERY</span>
+      <h2>A Taste of the Experience</h2>
+      <p>A visual preview of the food, dining and good times associated with E-Class Restaurant & Bar.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-tile">🍲<span>Delicious meals</span></div>
+      <div class="gallery-tile">🍛<span>Food selection</span></div>
+      <div class="gallery-tile">🥤<span>Refreshing drinks</span></div>
+      <div class="gallery-tile">🍽️<span>Dining moments</span></div>
+      <div class="gallery-tile">🎉<span>Special occasions</span></div>
+    </div>
+    <p class="small-note" style="text-align:center;margin-top:15px">These are decorative illustrations. You can replace them with your restaurant's real photographs when image uploads are enabled.</p>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="section review-section" id="reviews">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">CUSTOMER REVIEWS</span>
+      <h2>Share Your E-Class Experience</h2>
+      <p>Your feedback helps us improve our food, service and dining experience.</p>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-intro">
+        <h3>Your Opinion Matters</h3>
+        <p>Have you visited E-Class Restaurant & Bar? Tell us what you enjoyed and how we can serve you better.</p>
+        <div style="font-size:3rem;margin-top:22px">⭐ ⭐ ⭐ ⭐ ⭐</div>
+        <p style="margin-top:15px">We appreciate every genuine review from our customers.</p>
+      </div>
+
+      <form class="review-form" id="reviewForm">
+        <h3 style="color:var(--blue);margin-bottom:8px">Write a Customer Review</h3>
+        <p style="color:var(--muted);margin-bottom:22px">Please share your honest experience.</p>
+
+        <div class="form-grid">
+          <div class="field full">
+            <label for="reviewName">Your Name *</label>
+            <input id="reviewName" name="name" required placeholder="Enter your name">
+          </div>
+
+          <div class="field full">
+            <label>Your Rating *</label>
+            <div class="rating-select">
+              <label><input type="radio" name="rating" value="5" required> 5 ★</label>
+              <label><input type="radio" name="rating" value="4"> 4 ★</label>
+              <label><input type="radio" name="rating" value="3"> 3 ★</label>
+              <label><input type="radio" name="rating" value="2"> 2 ★</label>
+              <label><input type="radio" name="rating" value="1"> 1 ★</label>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label for="reviewMessage">Your Review *</label>
+            <textarea id="reviewMessage" name="review" required minlength="5" placeholder="Tell us about your experience..."></textarea>
+          </div>
+
+          <div class="field full">
+            <button type="submit" class="btn btn-primary">Submit My Review →</button>
+          </div>
+        </div>
+
+        <div class="form-status" id="reviewStatus" aria-live="polite"></div>
+        <div class="review-notice">Reviews are submitted to the restaurant for review before being published. Please do not include private or sensitive information.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="background:var(--pale)">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">HELP CENTRE</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Some useful information about ordering and visiting E-Class Restaurant & Bar.</p>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item"><button class="faq-question">How can I view the restaurant menu? <span>+</span></button><div class="faq-answer">Visit the Our Menu section and choose a category to view available items.</div></div>
+      <div class="faq-item"><button class="faq-question">How do I place an order? <span>+</span></button><div class="faq-answer">Choose an available product, add it to your cart and follow the checkout process provided by the platform.</div></div>
+      <div class="faq-item"><button class="faq-question">Why is a menu category empty? <span>+</span></button><div class="faq-answer">A category will show products after they have been added to the Products database with the matching category name.</div></div>
+      <div class="faq-item"><button class="faq-question">Do I need an account to browse the website? <span>+</span></button><div class="faq-answer">No. You can browse the menu without creating an account or signing in.</div></div>
+      <div class="faq-item"><button class="faq-question">Can I see my previous orders without signing in? <span>+</span></button><div class="faq-answer">The order-history display depends on whether the platform supports guest order lookup. Some systems require a customer identity to retrieve personal orders.</div></div>
+      <div class="faq-item"><button class="faq-question">How can I submit a review? <span>+</span></button><div class="faq-answer">Visit the Customer Reviews section, select a rating, write your review and submit the form.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <span class="eyebrow">GET IN TOUCH</span>
+      <h2>We Would Love to Hear From You</h2>
+      <p>Have a question, enquiry or feedback? Send us a message using the form or contact the restaurant through its published contact details.</p>
+      <div class="contact-card"><span>📍</span><div><b>Our Location</b><span>Add your restaurant address in the website details.</span></div></div>
+    <div class="contact-card">
+  <span>📞</span>
+  <div>
+    <b>Phone / WhatsApp Number</b>
+    <a href="https://wa.me/2347035481636"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="color:#0b5eb5;font-weight:800">
+      +234 703 548 1636
+    </a>
+  </div>
+</div>
+      
+      <div class="contact-card"><span>✉️</span><div><b>Email Address</b><span>Add your official restaurant email address.</span></div></div>
+      <div class="contact-card"><span>🕒</span><div><b>Opening Hours</b><span>Contact the restaurant for current opening hours.</span></div></div>
+    </div>
+
+    <form class="form-panel" id="contactForm">
+      <h3>Send Us a Message</h3>
+      <p>We welcome your questions and feedback.</p>
+      <div class="form-grid">
+        <div class="field full"><label for="contactName">Your Name *</label><input id="contactName" name="name" required placeholder="Enter your name"></div>
+        <div class="field full"><label for="contactEmail">Email Address *</label><input id="contactEmail" name="email" type="email" required placeholder="Enter your email"></div>
+        <div class="field full"><label for="contactSubject">Subject</label><input id="contactSubject" name="subject" placeholder="What is your message about?"></div>
+        <div class="field full"><label for="contactMessage">Your Message *</label><textarea id="contactMessage" name="message" required placeholder="Write your message here..."></textarea></div>
+        <div class="field full"><button type="submit" class="btn btn-primary">Send Message →</button></div>
+      </div>
+      <div class="form-status" id="contactStatus" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="banner">
+      <div><h2>Come Hungry. Leave Happy.</h2><p>We look forward to welcoming you to E-Class Restaurant & Bar.</p></div>
+    </div>
+  </div>
+</section>
+  
+ 
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>E-CLASS RESTAURANT & BAR</h3>
+        <p>Great food, refreshing drinks and memorable moments. We look forward to serving you.</p>
+        <div class="social-links">
+          <a href="#contact" aria-label="Contact">✉</a>
+          <a href="#menu" aria-label="Menu">🍽</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#experience">Experience</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Services</h4>
+        <ul class="footer-links">
+          <li><a href="#order-history">Order History</a></li>
+          <li><a href="#reviews">Customer Reviews</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#cart-area">Shopping Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Menu Categories</h4>
+        <ul class="footer-links">
+          <li><a href="#breakfast">Breakfast</a></li>
+          <li><a href="#grill">Grill</a></li>
+          <li><a href="#continental">Continental</a></li>
+          <li><a href="#nigerian-main-soup">Nigerian Main Soup</a></li>
+          <li><a href="#drinks">Drinks</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> E-Class Restaurant & Bar. All rights reserved.</span>
+      <span>Great Food • Great Moments</span>
+    </div>
+  </div>
+</footer>
+  
+  <!-- FLOATING WHATSAPP CONTACT BUTTON -->
+<a
+  href="https://wa.me/2347035481636?text=Hello%20E-Class%20Restaurant%20and%20Bar.%20I%20would%20like%20to%20make%20an%20enquiry."
+  class="whatsapp-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat with E-Class Restaurant and Bar on WhatsApp">
+
+  <span class="whatsapp-icon">☏</span>
+  <span>Chat with Us</span>
+
+</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
