@@ -350,23 +350,68 @@ async function submitDatabaseForm(form, statusElement, collectionName, buildReco
 const contactForm = document.getElementById("contactForm");
 const contactStatus = document.getElementById("contactStatus");
 
+async function sendContactEmail(formData) {
+  const emailData = new FormData();
+
+  emailData.append("name", formData.get("name"));
+  emailData.append("email", formData.get("email"));
+  emailData.append("subject", formData.get("subject"));
+  emailData.append("message", formData.get("message"));
+  emailData.append("_subject", "New E-Class Restaurant website message");
+  emailData.append("_template", "table");
+  emailData.append("_captcha", "false");
+  emailData.append("_replyto", formData.get("email"));
+
+  const response = await fetch(
+    "https://formsubmit.co/ajax/mbaokechukwu2017@gmail.com",
+    {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: emailData
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || result.success !== "success") {
+    throw new Error(result.message || "The email could not be sent. Please try again.");
+  }
+}
+
 contactForm.addEventListener("submit", async event => {
   event.preventDefault();
 
-  await submitDatabaseForm(
-    contactForm,
-    contactStatus,
-    "messages",
-    formData => ({
-      name: String(formData.get("name") || "").trim(),
-      email: String(formData.get("email") || "").trim(),
-      subject: String(formData.get("subject") || "").trim(),
-      message: String(formData.get("message") || "").trim(),
-      status: "New message",
-      created_at: new Date().toISOString()
-    }),
-    "Thank you. Your message has been sent successfully."
-  );
+  const button = contactForm.querySelector('button[type="submit"]');
+  const originalText = button.textContent;
+  const formData = new FormData(contactForm);
+  const record = {
+    name: String(formData.get("name") || "").trim(),
+    email: String(formData.get("email") || "").trim(),
+    subject: String(formData.get("subject") || "").trim(),
+    message: String(formData.get("message") || "").trim(),
+    status: "New message",
+    created_at: new Date().toISOString()
+  };
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+  contactStatus.textContent = "";
+  contactStatus.className = "form-status";
+
+  try {
+    await sendContactEmail(formData);
+    await saveToDatabase("messages", record);
+    contactStatus.textContent = "Thank you. Your message has been sent successfully.";
+    contactStatus.className = "form-status success";
+    contactForm.reset();
+  } catch (error) {
+    console.error("Contact submission error:", error);
+    contactStatus.textContent = error.message || "Your message could not be sent. Please try again.";
+    contactStatus.className = "form-status error";
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
 });
 
 /* CUSTOMER REVIEW FORM */
