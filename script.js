@@ -158,7 +158,7 @@ function renderReviews(reviews) {
       year: "numeric"
     });
     const reply = review.owner_reply
-      ? `<div class="review-reply"><strong>Response from E-Class Restaurant</strong><p>${escapeHtml(review.owner_reply)}</p></div>`
+      ? `<div class="review-reply"><strong>E-Class Restaurant</strong><p>${escapeHtml(review.owner_reply)}</p></div>`
       : "";
 
     return `
