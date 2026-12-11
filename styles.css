@@ -809,6 +809,8 @@ button {
 .review-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(320px, .8fr);
+  grid-template-areas:
+    "reviews form";
   gap: 28px;
   align-items: start;
 }
@@ -830,6 +832,7 @@ button {
 }
 
 .review-form {
+  grid-area: form;
   background: white;
   padding: 30px;
   border-radius: 23px;
@@ -871,8 +874,9 @@ button {
 }
 
 .published-reviews {
+  grid-area: reviews;
   max-width: none;
-  margin: 0;
+  margin: 58px 0 0;
   padding: 22px;
   background: white;
   border: 1px solid #dce8f6;
@@ -1394,6 +1398,13 @@ button {
   .contact-grid,
   .review-layout {
     grid-template-columns: 1fr;
+    grid-template-areas:
+      "form"
+      "reviews";
+  }
+
+  .published-reviews {
+    margin-top: 0;
   }
 
   .review-form {
