@@ -952,6 +952,14 @@ button {
   gap: 10px;
 }
 
+.owner-reply-form[hidden] {
+  display: none;
+}
+
+.reply-toggle-button {
+  margin-top: 18px;
+}
+
 .owner-reply-form label {
   color: var(--blue);
   font-weight: 700;

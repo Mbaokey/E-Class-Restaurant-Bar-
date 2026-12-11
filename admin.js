@@ -22,10 +22,13 @@ function renderAdminReviews(reviews) {
         <span>${review.rating}/5 stars</span>
       </div>
       <p>${escapeHtml(review.review)}</p>
-      <form class="owner-reply-form" data-review-id="${review.id}">
+      <button class="btn btn-primary reply-toggle-button" type="button" data-review-id="${review.id}">
+        Reply
+      </button>
+      <form class="owner-reply-form" data-review-id="${review.id}" hidden>
         <label for="reply-${review.id}">Your reply</label>
         <textarea id="reply-${review.id}" name="owner_reply" required>${escapeHtml(review.owner_reply || "")}</textarea>
-        <button class="btn btn-primary" type="submit">Save Reply</button>
+        <button class="btn btn-primary" type="submit">Publish Reply</button>
         <div class="form-status reply-status" aria-live="polite"></div>
       </form>
       <button class="btn delete-review-button" type="button" data-review-id="${review.id}">
@@ -38,6 +41,10 @@ function renderAdminReviews(reviews) {
     form.addEventListener("submit", saveReply);
   });
 
+  document.querySelectorAll(".reply-toggle-button").forEach(button => {
+    button.addEventListener("click", toggleReplyForm);
+  });
+
   document.querySelectorAll(".delete-review-button").forEach(button => {
     button.addEventListener("click", deleteReview);
   });
@@ -47,6 +54,16 @@ function escapeHtml(value) {
   const element = document.createElement("div");
   element.textContent = value;
   return element.innerHTML;
+}
+
+function toggleReplyForm(event) {
+  const button = event.currentTarget;
+  const form = document.querySelector(
+    `.owner-reply-form[data-review-id="${button.dataset.reviewId}"]`
+  );
+
+  form.hidden = !form.hidden;
+  button.textContent = form.hidden ? "Reply" : "Cancel";
 }
 
 async function loadAdminReviews() {
