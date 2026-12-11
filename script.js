@@ -99,6 +99,58 @@ const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+const reviewsList = document.getElementById("reviewsList");
+
+function escapeHtml(value) {
+  const element = document.createElement("div");
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+function renderReviews(reviews) {
+  if (!reviews.length) {
+    reviewsList.innerHTML = '<p class="reviews-empty">No reviews yet. Be the first to share your experience.</p>';
+    return;
+  }
+
+  reviewsList.innerHTML = reviews.map(review => {
+    const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+    const date = new Date(review.created_at).toLocaleDateString();
+    const reply = review.owner_reply
+      ? `<div class="review-reply"><strong>E-Class Restaurant reply</strong><p>${escapeHtml(review.owner_reply)}</p></div>`
+      : "";
+
+    return `
+      <article class="review-card">
+        <div class="review-card-header">
+          <strong>${escapeHtml(review.name)}</strong>
+          <time datetime="${review.created_at}">${date}</time>
+        </div>
+        <div class="review-stars" aria-label="${review.rating} out of 5 stars">${stars}</div>
+        <p>${escapeHtml(review.review)}</p>
+        ${reply}
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadReviews() {
+  const { data, error } = await supabaseClient
+    .from("reviews")
+    .select("name,rating,review,status,created_at,owner_reply")
+    .eq("status", "Approved")
+    .order("created_at", { ascending: false })
+    .limit(50);
+
+  if (error) {
+    reviewsList.innerHTML = '<p class="reviews-empty reviews-error">Reviews could not be loaded.</p>';
+    console.error("Reviews loading error:", error);
+    return;
+  }
+
+  renderReviews(data || []);
+}
+
 /* DATABASE HELPER */
 async function saveToDatabase(collectionName, data) {
   const { error } = await supabaseClient
@@ -182,12 +234,16 @@ reviewForm.addEventListener("submit", async event => {
       name: String(formData.get("name") || "").trim(),
       rating: Number(formData.get("rating")),
       review: String(formData.get("review") || "").trim(),
-      status: "Pending review",
+      status: "Approved",
       created_at: new Date().toISOString()
     }),
-    "Thank you for sharing your experience. Your review has been submitted for approval."
+    "Thank you! Your review has been published."
   );
+
+  await loadReviews();
 });
+
+loadReviews();
 
 
 

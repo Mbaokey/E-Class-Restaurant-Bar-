@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Review Replies - E-Class Restaurant & Bar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="section">
+    <div class="container admin-container">
+      <div class="section-heading">
+        <span class="eyebrow">OWNER AREA</span>
+        <h2>Reply to Customer Reviews</h2>
+        <p>Sign in with the restaurant owner's Supabase account.</p>
+      </div>
+
+      <form id="loginForm" class="form-panel admin-panel">
+        <div class="field full">
+          <label for="adminEmail">Email</label>
+          <input id="adminEmail" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field full">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" name="password" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+        <div id="loginStatus" class="form-status" aria-live="polite"></div>
+      </form>
+
+      <section id="adminArea" hidden>
+        <div class="admin-toolbar">
+          <a href="index.html#reviews" class="btn btn-primary">View Website Reviews</a>
+          <button id="logoutButton" class="btn" type="button">Sign Out</button>
+        </div>
+        <div id="adminReviews" class="reviews-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

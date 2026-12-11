@@ -861,6 +861,111 @@ button {
   font-size: .85rem;
 }
 
+.published-reviews {
+  margin-top: 45px;
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.review-card {
+  background: white;
+  border: 1px solid #e2eaf4;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--blue);
+}
+
+.review-card-header time {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.review-stars {
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin: 10px 0;
+}
+
+.review-card > p {
+  color: var(--dark);
+  white-space: pre-wrap;
+}
+
+.review-reply {
+  margin-top: 18px;
+  padding: 15px;
+  border-left: 4px solid var(--blue3);
+  border-radius: 10px;
+  background: var(--pale);
+}
+
+.review-reply strong {
+  color: var(--blue);
+}
+
+.review-reply p {
+  margin-top: 6px;
+  white-space: pre-wrap;
+}
+
+.reviews-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+
+.reviews-error {
+  color: #b42318;
+}
+
+.admin-container {
+  max-width: 960px;
+}
+
+.admin-panel {
+  max-width: 560px;
+  margin: auto;
+}
+
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.owner-reply-form {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.owner-reply-form label {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.owner-reply-form textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 1px solid #dce8f6;
+  border-radius: 12px;
+  padding: 12px;
+  resize: vertical;
+}
+
 /* FAQ */
 .faq-wrap {
   max-width: 850px;
@@ -1104,6 +1209,10 @@ button {
   .about-grid,
   .contact-grid,
   .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reviews-list {
     grid-template-columns: 1fr;
   }
 
