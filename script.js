@@ -113,6 +113,13 @@ function escapeHtml(value) {
   return element.innerHTML;
 }
 
+function formatCustomerName(name) {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/\b\w/g, character => character.toUpperCase());
+}
+
 function renderReviewSummary(reviews) {
   if (!reviews.length) {
     reviewSummary.innerHTML = '<p class="reviews-empty">No ratings yet.</p>';
@@ -176,7 +183,7 @@ function renderReviews(reviews) {
         </div>
         <p class="review-text">${escapeHtml(review.review)}</p>
         <div class="review-card-author">
-          <strong>${escapeHtml(review.name)}</strong>
+          <strong>${escapeHtml(formatCustomerName(review.name))}</strong>
           <time datetime="${review.created_at}">${date}</time>
         </div>
         ${reply}
