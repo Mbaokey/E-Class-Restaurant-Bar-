@@ -801,9 +801,10 @@ button {
 
 .review-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 25px;
   align-items: start;
+  max-width: 820px;
 }
 
 .review-intro {
