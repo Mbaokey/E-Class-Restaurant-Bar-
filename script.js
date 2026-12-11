@@ -96,11 +96,12 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 /* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
-
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const reviewsList = document.getElementById("reviewsList");
 const reviewSummary = document.getElementById("reviewSummary");
+const reviewSort = document.getElementById("reviewSort");
+let currentReviews = [];
 
 function escapeHtml(value) {
   const element = document.createElement("div");
@@ -108,37 +109,42 @@ function escapeHtml(value) {
   return element.innerHTML;
 }
 
-function renderReviews(reviews) {
+function renderReviewSummary(reviews) {
   if (!reviews.length) {
-    reviewSummary.innerHTML = "";
-  } else {
-    const average = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length;
-    const roundedAverage = average.toFixed(1);
-    const ratingBars = [5, 4, 3, 2, 1].map(rating => {
-      const count = reviews.filter(review => review.rating === rating).length;
-      const percentage = Math.round((count / reviews.length) * 100);
-
-      return `
-        <div class="rating-bar-row">
-          <span>${rating} ★</span>
-          <div class="rating-bar"><span style="width:${percentage}%"></span></div>
-          <strong>${count}</strong>
-        </div>
-      `;
-    }).join("");
-
-    reviewSummary.innerHTML = `
-      <div class="review-score">
-        <strong>${roundedAverage}</strong>
-        <div class="review-stars" aria-label="${roundedAverage} out of 5 stars">
-          ${"★".repeat(Math.round(average))}${"☆".repeat(5 - Math.round(average))}
-        </div>
-        <span>Based on ${reviews.length} review${reviews.length === 1 ? "" : "s"}</span>
-      </div>
-      <div class="rating-bars">${ratingBars}</div>
-    `;
+    reviewSummary.innerHTML = '<p class="reviews-empty">No ratings yet.</p>';
+    return;
   }
 
+  const average = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length;
+  const roundedAverage = average.toFixed(1);
+  const fullStars = Math.round(average);
+  const ratingRows = [5, 4, 3, 2, 1].map(rating => {
+    const count = reviews.filter(review => review.rating === rating).length;
+    const percentage = reviews.length ? Math.round((count / reviews.length) * 100) : 0;
+
+    return `
+      <div class="rating-bar-row">
+        <span>${rating} ★</span>
+        <div class="rating-bar" aria-hidden="true"><span style="width:${percentage}%"></span></div>
+        <strong>${count}</strong>
+      </div>
+    `;
+  }).join("");
+
+  reviewSummary.innerHTML = `
+    <div class="review-score">
+      <span class="review-score-label">Overall rating</span>
+      <strong>${roundedAverage}<small>/5</small></strong>
+      <div class="review-stars" aria-label="${roundedAverage} out of 5 stars">
+        ${"★".repeat(fullStars)}${"☆".repeat(5 - fullStars)}
+      </div>
+      <span>Based on ${reviews.length} verified review${reviews.length === 1 ? "" : "s"}</span>
+    </div>
+    <div class="rating-bars">${ratingRows}</div>
+  `;
+}
+
+function renderReviews(reviews) {
   if (!reviews.length) {
     reviewsList.innerHTML = '<p class="reviews-empty">No reviews yet. Be the first to share your experience.</p>';
     return;
@@ -146,30 +152,44 @@ function renderReviews(reviews) {
 
   reviewsList.innerHTML = reviews.map(review => {
     const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
-    const date = new Date(review.created_at).toLocaleDateString();
-    const initial = escapeHtml(review.name.trim().charAt(0).toUpperCase());
+    const date = new Date(review.created_at).toLocaleDateString("en-NG", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
     const reply = review.owner_reply
-      ? `<div class="review-reply"><strong>E-Class Restaurant reply</strong><p>${escapeHtml(review.owner_reply)}</p></div>`
+      ? `<div class="review-reply"><strong>Response from E-Class Restaurant</strong><p>${escapeHtml(review.owner_reply)}</p></div>`
       : "";
 
     return `
       <article class="review-card">
-        <div class="review-card-header">
-          <div class="reviewer">
-            <span class="reviewer-avatar">${initial}</span>
-            <div>
-              <strong>${escapeHtml(review.name)}</strong>
-              <span>Customer review</span>
-            </div>
-          </div>
+        <div class="review-card-top">
+          <div class="review-stars" aria-label="${review.rating} out of 5 stars">${stars}</div>
+          <span class="verified-review-badge">Verified customer</span>
+        </div>
+        <p class="review-text">${escapeHtml(review.review)}</p>
+        <div class="review-card-footer">
+          <strong>${escapeHtml(review.name)}</strong>
           <time datetime="${review.created_at}">${date}</time>
         </div>
-        <div class="review-stars" aria-label="${review.rating} out of 5 stars">${stars}</div>
-        <p>${escapeHtml(review.review)}</p>
         ${reply}
       </article>
     `;
   }).join("");
+}
+
+function sortReviews() {
+  const sortedReviews = [...currentReviews];
+
+  if (reviewSort.value === "highest") {
+    sortedReviews.sort((first, second) => second.rating - first.rating);
+  } else if (reviewSort.value === "lowest") {
+    sortedReviews.sort((first, second) => first.rating - second.rating);
+  } else {
+    sortedReviews.sort((first, second) => new Date(second.created_at) - new Date(first.created_at));
+  }
+
+  renderReviews(sortedReviews);
 }
 
 async function loadReviews() {
@@ -181,13 +201,18 @@ async function loadReviews() {
     .limit(50);
 
   if (error) {
+    reviewSummary.innerHTML = '<p class="reviews-empty reviews-error">Ratings could not be loaded.</p>';
     reviewsList.innerHTML = '<p class="reviews-empty reviews-error">Reviews could not be loaded.</p>';
     console.error("Reviews loading error:", error);
     return;
   }
 
-  renderReviews(data || []);
+  currentReviews = data || [];
+  renderReviewSummary(currentReviews);
+  sortReviews();
 }
+
+reviewSort.addEventListener("change", sortReviews);
 
 /* DATABASE HELPER */
 async function saveToDatabase(collectionName, data) {

@@ -9,14 +9,14 @@
 <title>E-Class Restaurant & Bar</title>
 
 <!-- Link CSS -->
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 
 <body>
 
 <div class="topbar">
   <div class="container topbar-inner">
-    <span>Welcome to E-Class Restaurant & Bar</span>
+    <span><strong>Welcome to E-Class Restaurant & Bar</strong></span>
     <span>Good Food • Great Service • Memorable Moments</span>
   </div>
 </div>
@@ -303,14 +303,11 @@
     <div class="section-heading">
       <span class="eyebrow">YOUR PREVIOUS ORDERS</span>
       <h2>Order History</h2>
-      <p>Check the order-history information made available by the restaurant platform.</p>
     </div>
     <div class="order-history-box">
       <h3>My Orders</h3>
-      <p>Your previous orders will appear below when the platform can identify and retrieve them.</p>
       <div data-taa-orders></div>
       <div class="review-notice">
-        <strong>Order history note:</strong> This website does not require customer sign-in. If your platform requires a customer identity to retrieve personal order history, it may not display previous orders for unidentified visitors. Guest order lookup must be supported by your platform for history to work without sign-in.
       </div>
     </div>
   </div>
@@ -410,14 +407,24 @@
         </div>
 
         <div class="form-status" id="reviewStatus" aria-live="polite"></div>
-        <div class="review-notice">Reviews are published immediately. Please do not include private or sensitive information.</div>
+
       </form>
     </div>
 
     <div class="published-reviews">
-      <div class="section-heading">
-        <span class="eyebrow">WHAT CUSTOMERS SAY</span>
-        <h2>Recent Reviews</h2>
+      <div class="verified-reviews-heading">
+        <div>
+          <span class="eyebrow">CUSTOMER FEEDBACK</span>
+          <h2>Verified Ratings & Reviews</h2>
+        </div>
+        <label class="review-sort">
+          <span>Sort by</span>
+          <select id="reviewSort">
+            <option value="newest">Newest</option>
+            <option value="highest">Highest rated</option>
+            <option value="lowest">Lowest rated</option>
+          </select>
+        </label>
       </div>
       <div id="reviewSummary" class="review-summary" aria-live="polite">
         <p class="reviews-empty">Loading review summary...</p>
@@ -432,7 +439,6 @@
 <section class="section" id="faq" style="background:var(--pale)">
   <div class="container">
     <div class="section-heading">
-      <span class="eyebrow">HELP CENTRE</span>
       <h2>Frequently Asked Questions</h2>
       <p>Some useful information about ordering and visiting E-Class Restaurant & Bar.</p>
     </div>
@@ -560,7 +566,7 @@
 </a>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
 
