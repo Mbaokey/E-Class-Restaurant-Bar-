@@ -97,11 +97,11 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
 const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
 
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 /* DATABASE HELPER */
 async function saveToDatabase(collectionName, data) {
-  const { error } = await supabase
+  const { error } = await supabaseClient
     .from(collectionName)
     .insert(data);
 
