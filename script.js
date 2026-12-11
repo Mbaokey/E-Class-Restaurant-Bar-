@@ -167,11 +167,11 @@ function renderReviews(reviews) {
           <div class="review-stars" aria-label="${review.rating} out of 5 stars">${stars}</div>
           <span class="verified-review-badge">Verified customer</span>
         </div>
+        <p class="review-text">${escapeHtml(review.review)}</p>
         <div class="review-card-author">
           <strong>${escapeHtml(review.name)}</strong>
           <time datetime="${review.created_at}">${date}</time>
         </div>
-        <p class="review-text">${escapeHtml(review.review)}</p>
         ${reply}
       </article>
     `;
