@@ -863,7 +863,7 @@ button {
 
 .published-reviews {
   max-width: 820px;
-  margin: 45px auto 0;
+  margin: 45px 0 0;
   padding: 22px;
   background: white;
   border: 1px solid #dce8f6;
@@ -907,7 +907,7 @@ button {
   grid-template-columns: 150px 1fr;
   gap: 18px;
   align-items: center;
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   padding: 14px 16px 18px;
   background: #f8fbff;
   border: 1px solid #dce8f6;
@@ -977,8 +977,8 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0;
-  margin-top: 18px;
-  padding-top: 18px;
+  margin-top: 0;
+  padding-top: 20px;
   border-top: 1px solid #dce8f6;
 }
 
@@ -1011,6 +1011,14 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+}
+
+.review-card-top {
+  justify-content: flex-start;
+}
+
+.review-card-top .verified-review-badge {
+  margin-left: auto;
 }
 
 .verified-review-badge {
