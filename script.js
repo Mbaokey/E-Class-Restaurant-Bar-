@@ -101,7 +101,11 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 const reviewsList = document.getElementById("reviewsList");
 const reviewSummary = document.getElementById("reviewSummary");
 const reviewSort = document.getElementById("reviewSort");
+const reviewsActions = document.getElementById("reviewsActions");
+const toggleReviewsButton = document.getElementById("toggleReviewsButton");
 let currentReviews = [];
+let showAllReviews = false;
+const visibleReviewLimit = 6;
 
 function escapeHtml(value) {
   const element = document.createElement("div");
@@ -147,10 +151,13 @@ function renderReviewSummary(reviews) {
 function renderReviews(reviews) {
   if (!reviews.length) {
     reviewsList.innerHTML = '<p class="reviews-empty">No reviews yet. Be the first to share your experience.</p>';
+    reviewsActions.hidden = true;
     return;
   }
 
-  reviewsList.innerHTML = reviews.map(review => {
+  const visibleReviews = showAllReviews ? reviews : reviews.slice(0, visibleReviewLimit);
+
+  reviewsList.innerHTML = visibleReviews.map(review => {
     const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
     const date = new Date(review.created_at).toLocaleDateString("en-NG", {
       day: "numeric",
@@ -176,10 +183,16 @@ function renderReviews(reviews) {
       </article>
     `;
   }).join("");
+
+  reviewsActions.hidden = reviews.length <= visibleReviewLimit;
+  toggleReviewsButton.textContent = showAllReviews ? "Show Less" : "See All Reviews";
 }
 
-function sortReviews() {
+function sortReviews(resetExpandedState = true) {
   const sortedReviews = [...currentReviews];
+  if (resetExpandedState) {
+    showAllReviews = false;
+  }
 
   if (reviewSort.value === "highest") {
     sortedReviews.sort((first, second) => second.rating - first.rating);
@@ -212,7 +225,11 @@ async function loadReviews() {
   sortReviews();
 }
 
-reviewSort.addEventListener("change", sortReviews);
+reviewSort.addEventListener("change", () => sortReviews(true));
+toggleReviewsButton.addEventListener("click", () => {
+  showAllReviews = !showAllReviews;
+  sortReviews(false);
+});
 
 /* DATABASE HELPER */
 async function saveToDatabase(collectionName, data) {

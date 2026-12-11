@@ -977,6 +977,23 @@ button {
   max-width: 820px;
 }
 
+.reviews-actions {
+  max-width: 820px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.btn-outline-blue {
+  border: 1px solid var(--blue2);
+  background: white;
+  color: var(--blue2);
+}
+
+.btn-outline-blue:hover {
+  background: var(--light);
+  color: var(--blue);
+}
+
 .review-card {
   background: white;
   border: 1px solid #dce8f6;
