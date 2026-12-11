@@ -28,11 +28,18 @@ function renderAdminReviews(reviews) {
         <button class="btn btn-primary" type="submit">Save Reply</button>
         <div class="form-status reply-status" aria-live="polite"></div>
       </form>
+      <button class="btn delete-review-button" type="button" data-review-id="${review.id}">
+        Delete Review
+      </button>
     </article>
   `).join("");
 
   document.querySelectorAll(".owner-reply-form").forEach(form => {
     form.addEventListener("submit", saveReply);
+  });
+
+  document.querySelectorAll(".delete-review-button").forEach(button => {
+    button.addEventListener("click", deleteReview);
   });
 }
 
@@ -76,6 +83,30 @@ async function saveReply(event) {
   }
 
   showStatus(status, "Reply saved and published.");
+}
+
+async function deleteReview(event) {
+  const button = event.currentTarget;
+
+  if (!window.confirm("Delete this review permanently?")) {
+    return;
+  }
+
+  button.disabled = true;
+
+  const { error } = await supabaseClient
+    .from("reviews")
+    .delete()
+    .eq("id", button.dataset.reviewId);
+
+  if (error) {
+    window.alert(error.message);
+    console.error("Review delete error:", error);
+    button.disabled = false;
+    return;
+  }
+
+  await loadAdminReviews();
 }
 
 async function showAdmin(session) {

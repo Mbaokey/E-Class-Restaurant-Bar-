@@ -966,6 +966,16 @@ button {
   resize: vertical;
 }
 
+.delete-review-button {
+  margin-top: 12px;
+  background: #b42318;
+  color: white;
+}
+
+.delete-review-button:hover {
+  background: #912018;
+}
+
 /* FAQ */
 .faq-wrap {
   max-width: 850px;
