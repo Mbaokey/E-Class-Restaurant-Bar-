@@ -806,6 +806,13 @@ button {
   background: var(--pale);
 }
 
+.review-section,
+.review-section * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
 .review-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(320px, .8fr);
@@ -837,8 +844,7 @@ button {
   padding: 30px;
   border-radius: 23px;
   box-shadow: var(--shadow);
-  position: sticky;
-  top: 110px;
+  position: static;
 }
 
 .rating-select {
