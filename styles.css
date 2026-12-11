@@ -996,13 +996,8 @@ button {
 .review-card {
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #e5edf7;
   border-radius: 0;
   padding: 18px 0;
-}
-
-.review-card:last-child {
-  border-bottom: 0;
 }
 
 .review-card-top,
