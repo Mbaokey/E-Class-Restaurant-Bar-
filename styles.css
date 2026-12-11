@@ -908,8 +908,10 @@ button {
   gap: 18px;
   align-items: center;
   margin: 0 0 16px;
-  padding: 14px 0 18px;
-  border-bottom: 1px solid #dce8f6;
+  padding: 14px 16px 18px;
+  background: #f8fbff;
+  border: 1px solid #dce8f6;
+  border-radius: 8px;
 }
 
 .review-score {
@@ -975,6 +977,9 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #dce8f6;
 }
 
 .reviews-actions {
