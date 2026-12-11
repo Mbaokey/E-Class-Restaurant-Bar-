@@ -22,7 +22,7 @@ function renderAdminReviews(reviews) {
         <span>${review.rating}/5 stars</span>
       </div>
       <p>${escapeHtml(review.review)}</p>
-      <button class="btn btn-primary reply-toggle-button" type="button" data-review-id="${review.id}">
+      <button class="btn btn-primary reply-toggle-button" type="button" data-review-id="${review.id}" style="display:flex!important;visibility:visible!important;opacity:1!important;width:100%;margin-top:18px;">
         Reply
       </button>
       <form class="owner-reply-form" data-review-id="${review.id}" hidden>
