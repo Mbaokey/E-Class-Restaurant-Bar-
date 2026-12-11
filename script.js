@@ -93,6 +93,77 @@ if ("IntersectionObserver" in window) {
 /* FOOTER YEAR */
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 
+/* MENU SEARCH */
+const menuSearchForm = document.getElementById("menuSearchForm");
+const menuSearchInput = document.getElementById("menuSearchInput");
+const clearMenuSearch = document.getElementById("clearMenuSearch");
+const menuSearchStatus = document.getElementById("menuSearchStatus");
+const menuCategories = [...document.querySelectorAll(".menu-category")];
+
+function filterMenu(query) {
+  const normalizedQuery = query.trim().toLowerCase();
+  let matchCount = 0;
+
+  menuCategories.forEach(category => {
+    const categoryName = category.querySelector(".category-heading-text h3").textContent.toLowerCase();
+    const cards = [...category.querySelectorAll(".product-card")];
+    let categoryMatches = 0;
+
+    cards.forEach(card => {
+      const cardText = card.textContent.toLowerCase();
+      const matches = !normalizedQuery ||
+        categoryName.includes(normalizedQuery) ||
+        cardText.includes(normalizedQuery);
+
+      card.hidden = !matches;
+      if (matches) {
+        categoryMatches += 1;
+      }
+    });
+
+    const hasLoadedCards = cards.length > 0;
+    category.hidden = Boolean(normalizedQuery) && hasLoadedCards && categoryMatches === 0;
+
+    if (normalizedQuery && categoryMatches > 0) {
+      category.open = true;
+      matchCount += categoryMatches;
+    }
+  });
+
+  clearMenuSearch.hidden = !normalizedQuery;
+
+  if (!normalizedQuery) {
+    menuSearchStatus.textContent = "";
+  } else if (matchCount > 0) {
+    menuSearchStatus.textContent = `${matchCount} matching item${matchCount === 1 ? "" : "s"} found.`;
+  } else {
+    menuSearchStatus.textContent = "No matching food or drink was found.";
+  }
+}
+
+menuSearchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  filterMenu(menuSearchInput.value);
+});
+
+menuSearchInput.addEventListener("input", () => {
+  filterMenu(menuSearchInput.value);
+});
+
+clearMenuSearch.addEventListener("click", () => {
+  menuSearchInput.value = "";
+  filterMenu("");
+  menuSearchInput.focus();
+});
+
+const menuObserver = new MutationObserver(() => {
+  filterMenu(menuSearchInput.value);
+});
+
+document.querySelectorAll("[data-taa-products]").forEach(productArea => {
+  menuObserver.observe(productArea, { childList: true, subtree: true });
+});
+
 /* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";

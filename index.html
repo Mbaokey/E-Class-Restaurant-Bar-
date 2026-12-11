@@ -134,6 +134,21 @@
       <h2>Place Your Order Now</h2>
     </div>
 
+    <form class="menu-search" id="menuSearchForm" role="search">
+      <label for="menuSearchInput">Search the menu</label>
+      <div class="menu-search-controls">
+        <input
+          id="menuSearchInput"
+          type="search"
+          placeholder="Search for food or drink..."
+          autocomplete="off"
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+        <button id="clearMenuSearch" class="btn btn-outline-blue" type="button" hidden>Clear</button>
+      </div>
+      <p id="menuSearchStatus" class="menu-search-status" aria-live="polite"></p>
+    </form>
+
     <div class="menu-dropdowns">
 
       <details class="menu-category" id="hot-starter">
