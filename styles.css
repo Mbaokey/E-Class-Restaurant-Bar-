@@ -865,6 +865,66 @@ button {
   margin-top: 45px;
 }
 
+.review-summary {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 35px;
+  align-items: center;
+  max-width: 850px;
+  margin: 0 auto 28px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e2eaf4;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.review-score {
+  text-align: center;
+  padding-right: 30px;
+  border-right: 1px solid #e2eaf4;
+}
+
+.review-score > strong {
+  display: block;
+  color: var(--blue);
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.review-score > span {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.rating-bars {
+  display: grid;
+  gap: 8px;
+}
+
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 25px;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.rating-bar {
+  height: 8px;
+  overflow: hidden;
+  background: #edf1f6;
+  border-radius: 10px;
+}
+
+.rating-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  border-radius: inherit;
+}
+
 .reviews-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -884,6 +944,32 @@ button {
   justify-content: space-between;
   gap: 15px;
   color: var(--blue);
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reviewer-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--light);
+  color: var(--blue);
+  font-weight: 800;
+}
+
+.reviewer div {
+  display: grid;
+}
+
+.reviewer div span {
+  color: var(--muted);
+  font-size: .78rem;
 }
 
 .review-card-header time {
@@ -1234,6 +1320,16 @@ button {
 
   .reviews-list {
     grid-template-columns: 1fr;
+  }
+
+  .review-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .review-score {
+    padding: 0 0 20px;
+    border-right: 0;
+    border-bottom: 1px solid #e2eaf4;
   }
 
   .hero-grid {

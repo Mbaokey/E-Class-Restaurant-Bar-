@@ -100,6 +100,7 @@ const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const reviewsList = document.getElementById("reviewsList");
+const reviewSummary = document.getElementById("reviewSummary");
 
 function escapeHtml(value) {
   const element = document.createElement("div");
@@ -109,6 +110,36 @@ function escapeHtml(value) {
 
 function renderReviews(reviews) {
   if (!reviews.length) {
+    reviewSummary.innerHTML = "";
+  } else {
+    const average = reviews.reduce((total, review) => total + review.rating, 0) / reviews.length;
+    const roundedAverage = average.toFixed(1);
+    const ratingBars = [5, 4, 3, 2, 1].map(rating => {
+      const count = reviews.filter(review => review.rating === rating).length;
+      const percentage = Math.round((count / reviews.length) * 100);
+
+      return `
+        <div class="rating-bar-row">
+          <span>${rating} ★</span>
+          <div class="rating-bar"><span style="width:${percentage}%"></span></div>
+          <strong>${count}</strong>
+        </div>
+      `;
+    }).join("");
+
+    reviewSummary.innerHTML = `
+      <div class="review-score">
+        <strong>${roundedAverage}</strong>
+        <div class="review-stars" aria-label="${roundedAverage} out of 5 stars">
+          ${"★".repeat(Math.round(average))}${"☆".repeat(5 - Math.round(average))}
+        </div>
+        <span>Based on ${reviews.length} review${reviews.length === 1 ? "" : "s"}</span>
+      </div>
+      <div class="rating-bars">${ratingBars}</div>
+    `;
+  }
+
+  if (!reviews.length) {
     reviewsList.innerHTML = '<p class="reviews-empty">No reviews yet. Be the first to share your experience.</p>';
     return;
   }
@@ -116,6 +147,7 @@ function renderReviews(reviews) {
   reviewsList.innerHTML = reviews.map(review => {
     const stars = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
     const date = new Date(review.created_at).toLocaleDateString();
+    const initial = escapeHtml(review.name.trim().charAt(0).toUpperCase());
     const reply = review.owner_reply
       ? `<div class="review-reply"><strong>E-Class Restaurant reply</strong><p>${escapeHtml(review.owner_reply)}</p></div>`
       : "";
@@ -123,7 +155,13 @@ function renderReviews(reviews) {
     return `
       <article class="review-card">
         <div class="review-card-header">
-          <strong>${escapeHtml(review.name)}</strong>
+          <div class="reviewer">
+            <span class="reviewer-avatar">${initial}</span>
+            <div>
+              <strong>${escapeHtml(review.name)}</strong>
+              <span>Customer review</span>
+            </div>
+          </div>
           <time datetime="${review.created_at}">${date}</time>
         </div>
         <div class="review-stars" aria-label="${review.rating} out of 5 stars">${stars}</div>
