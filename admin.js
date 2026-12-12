@@ -43,12 +43,14 @@ function showProductError(message) {
 function renderAdminProducts() {
   const query = adminProductSearch.value.trim().toLowerCase();
   const products = adminProductRecords.filter(product => {
+    const available = product.is_available && Number(product.quantity) > 0;
     const searchableText = [
       product.name,
       product.category,
       product.description,
       product.price,
-      product.is_available ? "available" : "unavailable"
+      product.quantity,
+      available ? "available" : "unavailable"
     ].join(" ").toLowerCase();
     return searchableText.includes(query);
   });
@@ -71,7 +73,7 @@ function renderAdminProducts() {
           <h3>${escapeHtml(product.name)}</h3>
           <span class="product-price">₦${Number(product.price).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
         </div>
-        <p>${escapeHtml(product.category)} · ${product.is_available ? "Available" : "Unavailable"}</p>
+        <p>${escapeHtml(product.category)} · Quantity: ${Number(product.quantity)} · ${product.is_available && Number(product.quantity) > 0 ? "Available" : "Unavailable"}</p>
         <p>${escapeHtml(product.description || "")}</p>
         <div class="admin-product-actions">
           <button class="btn btn-outline-blue edit-product-button" type="button" data-product-id="${escapeHtml(product.id)}">Edit</button>
@@ -93,7 +95,7 @@ async function loadAdminProducts() {
   adminProducts.innerHTML = '<p class="reviews-empty">Loading products...</p>';
   const { data, error } = await supabaseClient
     .from("products")
-    .select("id,name,description,category,price,image_url,is_available")
+    .select("id,name,description,category,price,quantity,image_url,is_available")
     .order("category", { ascending: true })
     .order("name", { ascending: true });
 
@@ -110,6 +112,7 @@ async function loadAdminProducts() {
 function resetProductForm() {
   productForm.reset();
   document.getElementById("productId").value = "";
+  document.getElementById("productQuantity").value = "0";
   document.getElementById("productAvailable").checked = true;
   saveProductButton.textContent = "Add Product";
   cancelProductEdit.hidden = true;
@@ -128,6 +131,7 @@ function editProduct(productId, products) {
   document.getElementById("productName").value = product.name;
   document.getElementById("productCategory").value = product.category;
   document.getElementById("productPrice").value = product.price;
+  document.getElementById("productQuantity").value = product.quantity;
   document.getElementById("productDescription").value = product.description || "";
   document.getElementById("productAvailable").checked = product.is_available;
   document.getElementById("productImage").value = "";
@@ -181,6 +185,11 @@ async function saveProduct(event) {
   let uploadedImage = null;
   let previousImageUrl = null;
   try {
+    const quantity = Number(formData.get("quantity"));
+    if (!Number.isInteger(quantity) || quantity < 0) {
+      throw new Error("Quantity must be a whole number of zero or more.");
+    }
+
     if (productId) {
       const { data, error } = await supabaseClient
         .from("products")
@@ -201,6 +210,7 @@ async function saveProduct(event) {
       description: String(formData.get("description") || "").trim(),
       category: String(formData.get("category") || "").trim(),
       price: Number(formData.get("price")),
+      quantity,
       is_available: formData.get("is_available") === "on"
     };
     if (uploadedImage) record.image_url = uploadedImage.imageUrl;

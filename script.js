@@ -169,6 +169,57 @@ const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+function formatProductPrice(price) {
+  return new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 2
+  }).format(Number(price));
+}
+
+function renderMenuProducts(products) {
+  document.querySelectorAll("[data-taa-products]").forEach(area => {
+    const categoryProducts = products.filter(product => product.category === area.dataset.taaGroup);
+    if (!categoryProducts.length) {
+      area.innerHTML = '<p class="reviews-empty">No items available in this category yet.</p>';
+      return;
+    }
+
+    area.innerHTML = categoryProducts.map(product => `
+      <article class="product-card">
+        ${product.image_url ? `<img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}" loading="lazy">` : ""}
+        <div class="product-card-content">
+          <h3>${escapeHtml(product.name)}</h3>
+          ${product.description ? `<p>${escapeHtml(product.description)}</p>` : ""}
+          <p class="product-price">${formatProductPrice(product.price)}</p>
+          <p class="product-stock-status ${Number(product.quantity) > 0 ? "in-stock" : "out-of-stock"}">
+            ${Number(product.quantity) > 0 ? "Available" : "Unavailable"}
+          </p>
+        </div>
+      </article>
+    `).join("");
+  });
+}
+
+async function loadMenuProducts() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id,name,description,category,price,quantity,image_url,is_available")
+    .eq("is_available", true)
+    .order("name", { ascending: true });
+
+  if (error) {
+    console.error("Menu products loading error:", error);
+    document.querySelectorAll("[data-taa-products]").forEach(area => {
+      area.innerHTML = '<p class="reviews-empty reviews-error">Menu items could not be loaded. Please try again later.</p>';
+    });
+    menuSearchStatus.textContent = "The menu could not be loaded.";
+    return;
+  }
+
+  renderMenuProducts(data || []);
+}
+
 const reviewsList = document.getElementById("reviewsList");
 const reviewSummary = document.getElementById("reviewSummary");
 const reviewSort = document.getElementById("reviewSort");
@@ -181,7 +232,7 @@ const visibleReviewLimit = 6;
 function escapeHtml(value) {
   const element = document.createElement("div");
   element.textContent = value;
-  return element.innerHTML;
+  return element.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 function formatCustomerName(name) {
@@ -350,32 +401,24 @@ async function submitDatabaseForm(form, statusElement, collectionName, buildReco
 const contactForm = document.getElementById("contactForm");
 const contactStatus = document.getElementById("contactStatus");
 
+const EMAILJS_PUBLIC_KEY = "YOUR_EMAILJS_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
+
+emailjs.init(EMAILJS_PUBLIC_KEY);
+
 async function sendContactEmail(formData) {
-  const emailData = new FormData();
-
-  emailData.append("name", formData.get("name"));
-  emailData.append("email", formData.get("email"));
-  emailData.append("subject", formData.get("subject"));
-  emailData.append("message", formData.get("message"));
-  emailData.append("_subject", "New E-Class Restaurant website message");
-  emailData.append("_template", "table");
-  emailData.append("_captcha", "false");
-  emailData.append("_replyto", formData.get("email"));
-
-  const response = await fetch(
-    "https://formsubmit.co/ajax/mbaokechukwu2017@gmail.com",
+  await emailjs.send(
+    EMAILJS_SERVICE_ID,
+    EMAILJS_TEMPLATE_ID,
     {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: emailData
+      from_name: formData.get("name"),
+      reply_to: formData.get("email"),
+      subject: formData.get("subject"),
+      message: formData.get("message"),
+      to_email: "mbaokechukwu2017@gmail.com"
     }
   );
-
-  const result = await response.json();
-
-  if (!response.ok || result.success !== "success") {
-    throw new Error(result.message || "The email could not be sent. Please try again.");
-  }
 }
 
 contactForm.addEventListener("submit", async event => {
@@ -446,6 +489,7 @@ reviewForm.addEventListener("submit", async event => {
   await loadReviews();
 });
 
+loadMenuProducts();
 loadReviews();
 
 
