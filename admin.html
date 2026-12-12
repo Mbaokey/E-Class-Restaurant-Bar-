@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Owner Review Replies - E-Class Restaurant & Bar</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <title>Restaurant Admin - E-Class Restaurant & Bar</title>
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <main class="section">
     <div class="container admin-container">
       <div class="section-heading">
         <span class="eyebrow">OWNER AREA</span>
-        <h2>Reply to Customer Reviews</h2>
-        <p>Sign in with the restaurant owner's Supabase account.</p>
+        <h2>Restaurant Admin</h2>
+        <p>Sign in to manage menu products and customer reviews.</p>
       </div>
 
       <form id="loginForm" class="form-panel admin-panel">
@@ -30,15 +30,77 @@
 
       <section id="adminArea" hidden>
         <div class="admin-toolbar">
-          <a href="index.html#reviews" class="btn btn-primary">View Website Reviews</a>
+          <a href="index.html#menu" class="btn btn-primary">View Website Menu</a>
           <button id="logoutButton" class="btn" type="button">Sign Out</button>
         </div>
-        <div id="adminReviews" class="reviews-list" aria-live="polite"></div>
+        <section class="admin-products">
+          <div class="section-heading">
+            <h2>Manage Menu Products</h2>
+            <p>Add or edit product details here. Saved changes appear on the website menu. Before using this page, run <code>supabase-products.sql</code> in your Supabase SQL Editor to create the products table and image storage.</p>
+          </div>
+          <form id="productForm" class="form-panel admin-product-form">
+            <input id="productId" name="id" type="hidden">
+            <div class="form-grid">
+              <div class="field">
+                <label for="productName">Product name *</label>
+                <input id="productName" name="name" required maxlength="120">
+              </div>
+              <div class="field">
+                <label for="productCategory">Category *</label>
+                <select id="productCategory" name="category" required>
+                  <option value="">Choose a category</option>
+                  <option>Hot Starter</option>
+                  <option>Breakfast</option>
+                  <option>Dice &amp; Spice</option>
+                  <option>Side Dishes</option>
+                  <option>Cold Starter</option>
+                  <option>Italian Corner</option>
+                  <option>Grill</option>
+                  <option>Continental</option>
+                  <option>Special Soup</option>
+                  <option>Nigerian Main Soup</option>
+                  <option>Nigerian Main Swallow</option>
+                  <option>Drinks</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="productPrice">Price (₦) *</label>
+                <input id="productPrice" name="price" type="number" min="0" step="0.01" required>
+              </div>
+              <div class="field">
+                <label for="productImage">Product picture</label>
+                <input id="productImage" name="image" type="file" accept="image/*">
+                <small>Choose an image to upload. Leave blank when editing to keep the current picture.</small>
+              </div>
+              <div class="field full">
+                <label for="productDescription">Description</label>
+                <textarea id="productDescription" name="description" maxlength="500"></textarea>
+              </div>
+              <div class="field full product-availability">
+                <label><input id="productAvailable" name="is_available" type="checkbox" checked> Available on the menu</label>
+              </div>
+              <div class="field full admin-product-actions">
+                <button id="saveProductButton" class="btn btn-primary" type="submit">Add Product</button>
+                <button id="cancelProductEdit" class="btn btn-outline-blue" type="button" hidden>Cancel Edit</button>
+              </div>
+            </div>
+            <div id="productStatus" class="form-status" aria-live="polite"></div>
+          </form>
+          <div id="adminProducts" class="admin-product-list" aria-live="polite"></div>
+        </section>
+
+        <section class="admin-reviews-section">
+          <div class="section-heading">
+            <h2>Customer Reviews</h2>
+            <p>Reply to customer reviews or remove inappropriate submissions.</p>
+          </div>
+          <div id="adminReviews" class="reviews-list" aria-live="polite"></div>
+        </section>
       </section>
     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=2"></script>
+  <script src="admin.js?v=4"></script>
 </body>
 </html>

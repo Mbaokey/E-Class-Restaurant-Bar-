@@ -1179,10 +1179,110 @@ button {
 }
 
 .admin-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   gap: 15px;
   margin-bottom: 25px;
+  padding: 12px 0;
+  background: var(--pale);
+}
+
+.admin-products,
+.admin-reviews-section {
+  margin-top: 40px;
+}
+
+.admin-product-form {
+  max-width: 760px;
+  margin: 0 auto 28px;
+}
+
+.admin-product-form small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.product-availability > label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.product-availability input {
+  width: auto;
+}
+
+.admin-product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-product-actions [hidden] {
+  display: none;
+}
+
+.admin-product-list {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-product-card {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) 1fr;
+  gap: 20px;
+  padding: 18px;
+  border: 1px solid #dce8f6;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.admin-product-card > img {
+  width: 100%;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.admin-product-details {
+  min-width: 0;
+}
+
+.admin-product-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-product-title h3 {
+  color: var(--blue);
+}
+
+.admin-product-details > p {
+  margin: 7px 0;
+  color: var(--muted);
+}
+
+.admin-product-title .product-price {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.admin-product-card .admin-product-actions {
+  margin-top: 12px;
+}
+
+.admin-product-card .admin-product-actions .btn {
+  width: auto;
+}
+
+.admin-product-card .delete-review-button {
+  margin: 0;
 }
 
 .owner-reply-form {
@@ -1759,6 +1859,19 @@ button {
         align-items: flex-start;
         flex-direction: column;
     }
+
+    .admin-product-card {
+      grid-template-columns: 1fr;
+    }
+
+    .admin-product-card > img {
+      height: 210px;
+    }
+
+    .admin-product-title {
+      flex-direction: column;
+      gap: 4px;
+    }
 }
   /* DATABASE PRODUCT CARDS */
 .product-card {
@@ -1787,6 +1900,11 @@ button {
 .product-card-content h3 {
   color: #073b78;
   margin-bottom: 8px;
+}
+
+.product-card-content > p:not(.product-price) {
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .product-price {

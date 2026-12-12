@@ -8,10 +8,240 @@ const loginStatus = document.getElementById("loginStatus");
 const adminArea = document.getElementById("adminArea");
 const adminReviews = document.getElementById("adminReviews");
 const logoutButton = document.getElementById("logoutButton");
+const productForm = document.getElementById("productForm");
+const productStatus = document.getElementById("productStatus");
+const adminProducts = document.getElementById("adminProducts");
+const saveProductButton = document.getElementById("saveProductButton");
+const cancelProductEdit = document.getElementById("cancelProductEdit");
+const productImageBucket = "product-images";
 
 function showStatus(element, message, isError = false) {
   element.textContent = message;
   element.className = `form-status ${isError ? "error" : "success"}`;
+}
+
+function escapeHtml(value) {
+  const element = document.createElement("div");
+  element.textContent = value == null ? "" : String(value);
+  return element.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function showProductError(message) {
+  adminProducts.innerHTML = "";
+  const error = document.createElement("p");
+  error.className = "reviews-empty reviews-error";
+  error.textContent = message;
+  adminProducts.append(error);
+}
+
+function renderAdminProducts(products) {
+  if (!products.length) {
+    adminProducts.innerHTML = '<p class="reviews-empty">No products yet. Use the form above to add your first menu item.</p>';
+    return;
+  }
+
+  adminProducts.innerHTML = products.map(product => `
+    <article class="admin-product-card">
+      ${product.image_url ? `<img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.name)}" loading="lazy">` : ""}
+      <div class="admin-product-details">
+        <div class="admin-product-title">
+          <h3>${escapeHtml(product.name)}</h3>
+          <span class="product-price">₦${Number(product.price).toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+        </div>
+        <p>${escapeHtml(product.category)} · ${product.is_available ? "Available" : "Unavailable"}</p>
+        <p>${escapeHtml(product.description || "")}</p>
+        <div class="admin-product-actions">
+          <button class="btn btn-outline-blue edit-product-button" type="button" data-product-id="${escapeHtml(product.id)}">Edit</button>
+          <button class="btn delete-review-button delete-product-button" type="button" data-product-id="${escapeHtml(product.id)}">Remove</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  adminProducts.querySelectorAll(".edit-product-button").forEach(button => {
+    button.addEventListener("click", () => editProduct(button.dataset.productId, products));
+  });
+  adminProducts.querySelectorAll(".delete-product-button").forEach(button => {
+    button.addEventListener("click", deleteProduct);
+  });
+}
+
+async function loadAdminProducts() {
+  adminProducts.innerHTML = '<p class="reviews-empty">Loading products...</p>';
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id,name,description,category,price,image_url,is_available")
+    .order("category", { ascending: true })
+    .order("name", { ascending: true });
+
+  if (error) {
+    console.error("Admin products loading error:", error);
+    showProductError(`Products could not be loaded: ${error.message}`);
+    return;
+  }
+
+  renderAdminProducts(data || []);
+}
+
+function resetProductForm() {
+  productForm.reset();
+  document.getElementById("productId").value = "";
+  document.getElementById("productAvailable").checked = true;
+  saveProductButton.textContent = "Add Product";
+  cancelProductEdit.hidden = true;
+  productStatus.textContent = "";
+  productStatus.className = "form-status";
+}
+
+function editProduct(productId, products) {
+  const product = products.find(item => String(item.id) === productId);
+  if (!product) {
+    showStatus(productStatus, "That product could not be found. Refresh the list and try again.", true);
+    return;
+  }
+
+  document.getElementById("productId").value = product.id;
+  document.getElementById("productName").value = product.name;
+  document.getElementById("productCategory").value = product.category;
+  document.getElementById("productPrice").value = product.price;
+  document.getElementById("productDescription").value = product.description || "";
+  document.getElementById("productAvailable").checked = product.is_available;
+  document.getElementById("productImage").value = "";
+  saveProductButton.textContent = "Save Changes";
+  cancelProductEdit.hidden = false;
+  productStatus.textContent = product.image_url ? "Leave the picture field empty to keep the current picture." : "";
+  productStatus.className = "form-status";
+  productForm.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function getStoragePath(imageUrl) {
+  const { data } = supabaseClient.storage.from(productImageBucket).getPublicUrl("");
+  const publicRoot = data.publicUrl.replace(/\/$/, "");
+  if (!imageUrl || !imageUrl.startsWith(`${publicRoot}/`)) {
+    return null;
+  }
+  return imageUrl.slice(publicRoot.length + 1).split("?")[0].split("/").map(decodeURIComponent).join("/");
+}
+
+async function uploadProductImage(file) {
+  if (!file) return null;
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+  if (!allowedTypes.includes(file.type)) {
+    throw new Error("Choose a JPG, PNG, WebP or GIF image.");
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Product pictures must be 5 MB or smaller.");
+  }
+
+  const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+  const imagePath = `${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
+  const { error } = await supabaseClient.storage
+    .from(productImageBucket)
+    .upload(imagePath, file, { cacheControl: "3600", upsert: false, contentType: file.type });
+
+  if (error) throw new Error(error.message);
+  const { data } = supabaseClient.storage.from(productImageBucket).getPublicUrl(imagePath);
+  return { imageUrl: data.publicUrl, imagePath };
+}
+
+async function saveProduct(event) {
+  event.preventDefault();
+  const formData = new FormData(productForm);
+  const productId = String(formData.get("id") || "");
+  const saveButtonText = saveProductButton.textContent;
+  saveProductButton.disabled = true;
+  saveProductButton.textContent = productId ? "Saving..." : "Adding...";
+  productStatus.textContent = "";
+  productStatus.className = "form-status";
+
+  let uploadedImage = null;
+  let previousImageUrl = null;
+  try {
+    if (productId) {
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("image_url")
+        .eq("id", productId)
+        .single();
+      if (error) throw new Error(error.message);
+      previousImageUrl = data.image_url;
+    }
+
+    const imageFile = formData.get("image");
+    if (imageFile && imageFile.size) {
+      uploadedImage = await uploadProductImage(imageFile);
+    }
+
+    const record = {
+      name: String(formData.get("name") || "").trim(),
+      description: String(formData.get("description") || "").trim(),
+      category: String(formData.get("category") || "").trim(),
+      price: Number(formData.get("price")),
+      is_available: formData.get("is_available") === "on"
+    };
+    if (uploadedImage) record.image_url = uploadedImage.imageUrl;
+
+    const result = productId
+      ? await supabaseClient.from("products").update({ ...record, updated_at: new Date().toISOString() }).eq("id", productId)
+      : await supabaseClient.from("products").insert(record);
+
+    if (result.error) throw new Error(result.error.message);
+    resetProductForm();
+    showStatus(productStatus, productId ? "Product updated and published to the menu." : "Product added and published to the menu.");
+    await loadAdminProducts();
+
+    if (uploadedImage && productId) {
+      const oldPath = getStoragePath(previousImageUrl);
+      if (oldPath && oldPath !== uploadedImage.imagePath) {
+        const { error: removeError } = await supabaseClient.storage.from(productImageBucket).remove([oldPath]);
+        if (removeError) console.error("Old product image cleanup error:", removeError);
+      }
+    }
+  } catch (error) {
+    if (uploadedImage) {
+      const { error: cleanupError } = await supabaseClient.storage.from(productImageBucket).remove([uploadedImage.imagePath]);
+      if (cleanupError) console.error("Unpublished product image cleanup error:", cleanupError);
+    }
+    console.error("Product save error:", error);
+    showStatus(productStatus, error.message || "The product could not be saved.", true);
+  } finally {
+    saveProductButton.disabled = false;
+    if (saveProductButton.textContent === "Adding..." || saveProductButton.textContent === "Saving...") {
+      saveProductButton.textContent = saveButtonText;
+    }
+  }
+}
+
+async function deleteProduct(event) {
+  const button = event.currentTarget;
+  if (!window.confirm("Remove this product from the website menu?")) return;
+  button.disabled = true;
+
+  const { data: product, error: loadError } = await supabaseClient
+    .from("products")
+    .select("image_url")
+    .eq("id", button.dataset.productId)
+    .single();
+  if (loadError) {
+    window.alert(`Product could not be loaded: ${loadError.message}`);
+    button.disabled = false;
+    return;
+  }
+
+  const { error } = await supabaseClient.from("products").delete().eq("id", button.dataset.productId);
+  if (error) {
+    window.alert(`Product could not be removed: ${error.message}`);
+    console.error("Product delete error:", error);
+    button.disabled = false;
+    return;
+  }
+
+  const imagePath = getStoragePath(product.image_url);
+  if (imagePath) {
+    const { error: imageError } = await supabaseClient.storage.from(productImageBucket).remove([imagePath]);
+    if (imageError) console.error("Product image cleanup error:", imageError);
+  }
+  await loadAdminProducts();
 }
 
 function renderAdminReviews(reviews) {
@@ -48,12 +278,6 @@ function renderAdminReviews(reviews) {
   document.querySelectorAll(".delete-review-button").forEach(button => {
     button.addEventListener("click", deleteReview);
   });
-}
-
-function escapeHtml(value) {
-  const element = document.createElement("div");
-  element.textContent = value;
-  return element.innerHTML;
 }
 
 function toggleReplyForm(event) {
@@ -127,13 +351,16 @@ async function deleteReview(event) {
 }
 
 async function showAdmin(session) {
-  loginForm.hidden = !session;
+  loginForm.hidden = Boolean(session);
   adminArea.hidden = !session;
 
   if (session) {
-    await loadAdminReviews();
+    await Promise.all([loadAdminReviews(), loadAdminProducts()]);
   }
 }
+
+productForm.addEventListener("submit", saveProduct);
+cancelProductEdit.addEventListener("click", resetProductForm);
 
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -154,7 +381,17 @@ loginForm.addEventListener("submit", async event => {
 });
 
 logoutButton.addEventListener("click", async () => {
-  await supabaseClient.auth.signOut();
+  logoutButton.disabled = true;
+  const { error } = await supabaseClient.auth.signOut();
+  logoutButton.disabled = false;
+
+  if (error) {
+    console.error("Sign out error:", error);
+    showStatus(loginStatus, error.message, true);
+    return;
+  }
+
+  showStatus(loginStatus, "Signed out.");
 });
 
 supabaseClient.auth.onAuthStateChange((_event, session) => {
