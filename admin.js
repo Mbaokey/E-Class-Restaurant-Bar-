@@ -394,6 +394,30 @@ logoutButton.addEventListener("click", async () => {
   showStatus(loginStatus, "Signed out.");
 });
 
-supabaseClient.auth.onAuthStateChange((_event, session) => {
-  showAdmin(session);
-});
+async function initializeAdmin() {
+  loginForm.hidden = false;
+  adminArea.hidden = true;
+
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) {
+    console.error("Admin session check error:", error);
+    showStatus(loginStatus, error.message, true);
+    return;
+  }
+
+  if (data.session) {
+    const { error: signOutError } = await supabaseClient.auth.signOut({ scope: "local" });
+    if (signOutError) {
+      console.error("Previous admin session could not be cleared:", signOutError);
+      showStatus(loginStatus, signOutError.message, true);
+      return;
+    }
+  }
+
+  showAdmin(null);
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    showAdmin(session);
+  });
+}
+
+initializeAdmin();
