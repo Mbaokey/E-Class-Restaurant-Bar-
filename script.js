@@ -168,6 +168,12 @@ document.querySelectorAll("[data-taa-products]").forEach(productArea => {
 const SUPABASE_URL = "https://xgqnvseydmunlqtmjmjl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable__x4QtJfkejZegucTb-sc6w_QJ8PUiVK";
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const cartItemsElement = document.getElementById("cartItems");
+const cartTotalElement = document.getElementById("cartTotal");
+const cartCountElement = document.querySelector("[data-taa-cart-count]");
+const cartButton = document.querySelector("[data-taa-cart]");
+let menuProducts = [];
+let cartItems = [];
 
 function formatProductPrice(price) {
   return new Intl.NumberFormat("en-NG", {
@@ -177,7 +183,83 @@ function formatProductPrice(price) {
   }).format(Number(price));
 }
 
+function renderCart() {
+  const itemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const total = cartItems.reduce((amount, item) => amount + item.price * item.quantity, 0);
+
+  cartCountElement.textContent = itemCount;
+  cartTotalElement.textContent = formatProductPrice(total);
+
+  if (!cartItems.length) {
+    cartItemsElement.innerHTML = '<p class="empty-cart">Your cart is empty. Add meals from our menu.</p>';
+    return;
+  }
+
+  cartItemsElement.innerHTML = cartItems.map(item => `
+    <article class="cart-item">
+      <div>
+        <h4>${escapeHtml(item.name)}</h4>
+        <p>${formatProductPrice(item.price)} each · Subtotal ${formatProductPrice(item.price * item.quantity)}</p>
+      </div>
+      <div class="cart-controls">
+        <button type="button" data-cart-action="decrease" data-product-id="${escapeHtml(item.id)}" aria-label="Decrease ${escapeHtml(item.name)} quantity">−</button>
+        <span>${item.quantity}</span>
+        <button type="button" data-cart-action="increase" data-product-id="${escapeHtml(item.id)}" aria-label="Increase ${escapeHtml(item.name)} quantity" ${item.quantity >= item.stock ? "disabled" : ""}>+</button>
+        <button type="button" class="cart-remove" data-cart-action="remove" data-product-id="${escapeHtml(item.id)}">Remove</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addProductToCart(productId) {
+  const product = menuProducts.find(item => String(item.id) === productId);
+  if (!product || !product.is_available || Number(product.quantity) < 1) return;
+
+  const cartItem = cartItems.find(item => String(item.id) === productId);
+  if (cartItem) {
+    if (cartItem.quantity >= Number(product.quantity)) return;
+    cartItem.quantity += 1;
+  } else {
+    cartItems.push({
+      id: product.id,
+      name: product.name,
+      price: Number(product.price),
+      quantity: 1,
+      stock: Number(product.quantity)
+    });
+  }
+
+  renderCart();
+  renderMenuProducts(menuProducts);
+}
+
+cartItemsElement.addEventListener("click", event => {
+  const button = event.target.closest("button[data-cart-action]");
+  if (!button) return;
+
+  const itemIndex = cartItems.findIndex(item => String(item.id) === button.dataset.productId);
+  if (itemIndex < 0) return;
+
+  const item = cartItems[itemIndex];
+  if (button.dataset.cartAction === "increase" && item.quantity < item.stock) {
+    item.quantity += 1;
+  } else if (button.dataset.cartAction === "decrease") {
+    item.quantity -= 1;
+    if (item.quantity <= 0) cartItems.splice(itemIndex, 1);
+  } else if (button.dataset.cartAction === "remove") {
+    cartItems.splice(itemIndex, 1);
+  }
+
+  renderCart();
+  renderMenuProducts(menuProducts);
+});
+
+cartButton.addEventListener("click", () => {
+  document.getElementById("cart-area").scrollIntoView({ behavior: "smooth" });
+});
+
 function renderMenuProducts(products) {
+  menuProducts = products;
   document.querySelectorAll("[data-taa-products]").forEach(area => {
     const categoryProducts = products.filter(product => product.category === area.dataset.taaGroup);
     if (!categoryProducts.length) {
@@ -195,9 +277,16 @@ function renderMenuProducts(products) {
           <p class="product-stock-status ${Number(product.quantity) > 0 ? "in-stock" : "out-of-stock"}">
             ${Number(product.quantity) > 0 ? "Available" : "Unavailable"}
           </p>
+          <button type="button" class="add-to-cart-btn" data-add-product="${escapeHtml(product.id)}" ${Number(product.quantity) < 1 ? "disabled" : ""}>
+            ${Number(product.quantity) < 1 ? "Unavailable" : "Add to Cart"}
+          </button>
         </div>
       </article>
     `).join("");
+
+    area.querySelectorAll("[data-add-product]").forEach(button => {
+      button.addEventListener("click", () => addProductToCart(button.dataset.addProduct));
+    });
   });
 }
 
@@ -219,6 +308,8 @@ async function loadMenuProducts() {
 
   renderMenuProducts(data || []);
 }
+
+renderCart();
 
 const reviewsList = document.getElementById("reviewsList");
 const reviewSummary = document.getElementById("reviewSummary");

@@ -644,7 +644,7 @@ button {
   padding: 20px;
   border-top: 1px solid #e5eef9;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 20px;
   align-items: stretch;
 }
@@ -1176,6 +1176,48 @@ button {
 .admin-panel {
   max-width: 560px;
   margin: auto;
+}
+
+.admin-password-control {
+  position: relative;
+}
+
+.admin-password-control input {
+  padding-right: 78px;
+}
+
+.admin-password-control button {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  min-width: 62px;
+  padding: 7px 10px;
+  transform: translateY(-50%);
+}
+
+.admin-password-control button:hover {
+  transform: translateY(-50%);
+}
+
+.admin-password-control {
+  position: relative;
+}
+
+.admin-password-control input {
+  padding-right: 78px;
+}
+
+.admin-password-control button {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  min-width: 62px;
+  padding: 7px 10px;
+  transform: translateY(-50%);
+}
+
+.admin-password-control button:hover {
+  transform: translateY(-50%);
 }
 
 .admin-toolbar {
@@ -1923,30 +1965,31 @@ button {
   /* DATABASE PRODUCT CARDS */
 .product-card {
   background: #fff;
-  border-radius: 18px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
   transition: transform .3s ease, box-shadow .3s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.13);
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.12);
 }
 
 .product-card img {
   width: 100%;
-  height: 210px;
+  height: 135px;
   object-fit: cover;
 }
 
 .product-card-content {
-  padding: 18px;
+  padding: 12px;
 }
 
 .product-card-content h3 {
   color: #073b78;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
+  font-size: 1rem;
 }
 
 .product-card-content > p:not(.product-price) {
@@ -1974,19 +2017,20 @@ button {
 
 .product-price {
   color: #0878d1;
-  font-size: 20px;
+  font-size: 1.05rem;
   font-weight: 800;
-  margin: 12px 0;
+  margin: 7px 0;
 }
 
 .add-to-cart-btn {
   width: 100%;
   border: none;
-  border-radius: 30px;
-  padding: 13px 18px;
+  border-radius: 24px;
+  padding: 9px 12px;
   background: #073b78;
   color: white;
   font-weight: 700;
+  font-size: .88rem;
   cursor: pointer;
   transition: .3s ease;
 }
@@ -1999,6 +2043,11 @@ button {
 .add-to-cart-btn:disabled {
   opacity: .6;
   cursor: not-allowed;
+}
+
+.add-to-cart-btn:disabled:hover {
+  background: #073b78;
+  transform: none;
 }
   
   .about-visual img {

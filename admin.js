@@ -5,6 +5,8 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_
 
 const loginForm = document.getElementById("loginForm");
 const loginStatus = document.getElementById("loginStatus");
+const adminPassword = document.getElementById("adminPassword");
+const toggleAdminPassword = document.getElementById("toggleAdminPassword");
 const adminArea = document.getElementById("adminArea");
 const adminReviews = document.getElementById("adminReviews");
 const logoutButton = document.getElementById("logoutButton");
@@ -434,7 +436,19 @@ loginForm.addEventListener("submit", async event => {
   }
 
   loginForm.reset();
+  adminPassword.type = "password";
+  toggleAdminPassword.textContent = "Show";
+  toggleAdminPassword.setAttribute("aria-label", "Show password");
+  toggleAdminPassword.setAttribute("aria-pressed", "false");
   showStatus(loginStatus, "Signed in.");
+});
+
+toggleAdminPassword.addEventListener("click", () => {
+  const showPassword = adminPassword.type === "password";
+  adminPassword.type = showPassword ? "text" : "password";
+  toggleAdminPassword.textContent = showPassword ? "Hide" : "Show";
+  toggleAdminPassword.setAttribute("aria-label", `${showPassword ? "Hide" : "Show"} password`);
+  toggleAdminPassword.setAttribute("aria-pressed", String(showPassword));
 });
 
 logoutButton.addEventListener("click", async () => {
