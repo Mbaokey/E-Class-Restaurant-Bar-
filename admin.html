@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Restaurant Admin - E-Class Restaurant & Bar</title>
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <main class="section">
@@ -84,6 +84,14 @@
             </div>
             <div id="productStatus" class="form-status" aria-live="polite"></div>
           </form>
+          <form id="adminProductSearchForm" class="admin-product-search" role="search">
+            <label for="adminProductSearch">Find a product</label>
+            <div class="admin-product-search-controls">
+              <input id="adminProductSearch" type="search" placeholder="Search name, category, description or price" autocomplete="off">
+              <button class="btn btn-primary" type="submit">Search</button>
+              <button id="clearAdminProductSearch" class="btn btn-outline-blue" type="button">Clear</button>
+            </div>
+          </form>
           <div id="adminProducts" class="admin-product-list" aria-live="polite"></div>
         </section>
 
@@ -103,6 +111,6 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="admin.js?v=6"></script>
+  <script src="admin.js?v=7"></script>
 </body>
 </html>

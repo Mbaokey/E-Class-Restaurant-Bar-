@@ -11,11 +11,15 @@ const logoutButton = document.getElementById("logoutButton");
 const productForm = document.getElementById("productForm");
 const productStatus = document.getElementById("productStatus");
 const adminProducts = document.getElementById("adminProducts");
+const adminProductSearchForm = document.getElementById("adminProductSearchForm");
+const adminProductSearch = document.getElementById("adminProductSearch");
+const clearAdminProductSearch = document.getElementById("clearAdminProductSearch");
 const adminReviewStatus = document.getElementById("adminReviewStatus");
 const refreshAdminReviewsButton = document.getElementById("refreshAdminReviews");
 const saveProductButton = document.getElementById("saveProductButton");
 const cancelProductEdit = document.getElementById("cancelProductEdit");
 const productImageBucket = "product-images";
+let adminProductRecords = [];
 
 function showStatus(element, message, isError = false) {
   element.textContent = message;
@@ -36,9 +40,26 @@ function showProductError(message) {
   adminProducts.append(error);
 }
 
-function renderAdminProducts(products) {
-  if (!products.length) {
+function renderAdminProducts() {
+  const query = adminProductSearch.value.trim().toLowerCase();
+  const products = adminProductRecords.filter(product => {
+    const searchableText = [
+      product.name,
+      product.category,
+      product.description,
+      product.price,
+      product.is_available ? "available" : "unavailable"
+    ].join(" ").toLowerCase();
+    return searchableText.includes(query);
+  });
+
+  if (!adminProductRecords.length) {
     adminProducts.innerHTML = '<p class="reviews-empty">No products yet. Use the form above to add your first menu item.</p>';
+    return;
+  }
+
+  if (!products.length) {
+    adminProducts.innerHTML = '<p class="reviews-empty">No products match your search.</p>';
     return;
   }
 
@@ -61,7 +82,7 @@ function renderAdminProducts(products) {
   `).join("");
 
   adminProducts.querySelectorAll(".edit-product-button").forEach(button => {
-    button.addEventListener("click", () => editProduct(button.dataset.productId, products));
+    button.addEventListener("click", () => editProduct(button.dataset.productId, adminProductRecords));
   });
   adminProducts.querySelectorAll(".delete-product-button").forEach(button => {
     button.addEventListener("click", deleteProduct);
@@ -82,7 +103,8 @@ async function loadAdminProducts() {
     return;
   }
 
-  renderAdminProducts(data || []);
+  adminProductRecords = data || [];
+  renderAdminProducts();
 }
 
 function resetProductForm() {
@@ -376,6 +398,16 @@ async function showAdmin(session) {
 productForm.addEventListener("submit", saveProduct);
 cancelProductEdit.addEventListener("click", resetProductForm);
 refreshAdminReviewsButton.addEventListener("click", loadAdminReviews);
+adminProductSearchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  renderAdminProducts();
+});
+adminProductSearch.addEventListener("input", renderAdminProducts);
+clearAdminProductSearch.addEventListener("click", () => {
+  adminProductSearch.value = "";
+  renderAdminProducts();
+  adminProductSearch.focus();
+});
 
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
