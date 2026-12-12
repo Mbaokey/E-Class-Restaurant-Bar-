@@ -11,6 +11,8 @@ const logoutButton = document.getElementById("logoutButton");
 const productForm = document.getElementById("productForm");
 const productStatus = document.getElementById("productStatus");
 const adminProducts = document.getElementById("adminProducts");
+const adminReviewStatus = document.getElementById("adminReviewStatus");
+const refreshAdminReviewsButton = document.getElementById("refreshAdminReviews");
 const saveProductButton = document.getElementById("saveProductButton");
 const cancelProductEdit = document.getElementById("cancelProductEdit");
 const productImageBucket = "product-images";
@@ -245,6 +247,11 @@ async function deleteProduct(event) {
 }
 
 function renderAdminReviews(reviews) {
+  if (!reviews.length) {
+    adminReviews.innerHTML = '<p class="reviews-empty">No reviews are waiting for a reply.</p>';
+    return;
+  }
+
   adminReviews.innerHTML = reviews.map(review => `
     <article class="review-card">
       <div class="review-card-header">
@@ -302,7 +309,8 @@ async function loadAdminReviews() {
     return;
   }
 
-  renderAdminReviews(data || []);
+  const pendingReviews = (data || []).filter(review => !String(review.owner_reply || "").trim());
+  renderAdminReviews(pendingReviews);
 }
 
 async function saveReply(event) {
@@ -310,7 +318,12 @@ async function saveReply(event) {
 
   const form = event.currentTarget;
   const status = form.querySelector(".reply-status");
-  const reply = new FormData(form).get("owner_reply").trim();
+  const reply = String(new FormData(form).get("owner_reply") || "").trim();
+
+  if (!reply) {
+    showStatus(status, "Enter a reply before publishing.", true);
+    return;
+  }
 
   const { error } = await supabaseClient
     .from("reviews")
@@ -323,7 +336,8 @@ async function saveReply(event) {
     return;
   }
 
-  showStatus(status, "Reply saved and published.");
+  showStatus(adminReviewStatus, "Reply published. This review was removed from the waiting list.");
+  await loadAdminReviews();
 }
 
 async function deleteReview(event) {
@@ -361,6 +375,7 @@ async function showAdmin(session) {
 
 productForm.addEventListener("submit", saveProduct);
 cancelProductEdit.addEventListener("click", resetProductForm);
+refreshAdminReviewsButton.addEventListener("click", loadAdminReviews);
 
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
