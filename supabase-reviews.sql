@@ -35,6 +35,4 @@ for delete
 to authenticated
 using (public.is_admin());
 
-INSERT INTO public.admin_users (user_id)
-VALUES ('YOUR-ADMIN-USER-UUID')
-ON CONFLICT DO NOTHING;
+
