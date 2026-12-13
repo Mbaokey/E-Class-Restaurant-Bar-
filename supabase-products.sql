@@ -17,6 +17,33 @@ alter table public.products
 
 alter table public.products enable row level security;
 
+-- Add the owner's auth.users.id here after running this setup.
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+alter table public.admin_users enable row level security;
+revoke all on table public.admin_users from public, anon, authenticated;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, pg_temp
+as $$
+  select exists (
+    select 1
+    from public.admin_users
+    where user_id = auth.uid()
+  );
+$$;
+
+revoke all on function public.is_admin() from public, anon, authenticated;
+grant execute on function public.is_admin() to authenticated;
+
+revoke all on public.products from public, anon, authenticated;
 grant select on public.products to anon, authenticated;
 grant insert, update, delete on public.products to authenticated;
 
@@ -32,8 +59,8 @@ create policy "Authenticated owners can manage products"
 on public.products
 for all
 to authenticated
-using (true)
-with check (true);
+using (public.is_admin())
+with check (public.is_admin());
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
@@ -53,22 +80,22 @@ create policy "Authenticated owners can upload product images"
 on storage.objects
 for insert
 to authenticated
-with check (bucket_id = 'product-images');
+with check (bucket_id = 'product-images' and public.is_admin());
 
 drop policy if exists "Authenticated owners can update product images" on storage.objects;
 create policy "Authenticated owners can update product images"
 on storage.objects
 for update
 to authenticated
-using (bucket_id = 'product-images')
-with check (bucket_id = 'product-images');
+using (bucket_id = 'product-images' and public.is_admin())
+with check (bucket_id = 'product-images' and public.is_admin());
 
 drop policy if exists "Authenticated owners can delete product images" on storage.objects;
 create policy "Authenticated owners can delete product images"
 on storage.objects
 for delete
 to authenticated
-using (bucket_id = 'product-images');
+using (bucket_id = 'product-images' and public.is_admin());
 
 create table if not exists public.orders (
   id uuid primary key default gen_random_uuid(),
@@ -86,16 +113,16 @@ create table if not exists public.orders (
 
 alter table public.orders enable row level security;
 
+revoke all on public.orders from public, anon, authenticated;
 grant select, update on public.orders to authenticated;
-revoke all on public.orders from anon;
 
 drop policy if exists "Authenticated owners can manage orders" on public.orders;
 create policy "Authenticated owners can manage orders"
 on public.orders
 for all
 to authenticated
-using (true)
-with check (true);
+using (public.is_admin())
+with check (public.is_admin());
 
 create or replace function public.place_order(
   p_customer_name text,
@@ -189,22 +216,28 @@ $$;
 revoke all on function public.place_order(text, text, text, text, jsonb) from public;
 grant execute on function public.place_order(text, text, text, text, jsonb) to anon, authenticated;
 
-create or replace function public.get_customer_orders(p_customer_phone text)
-returns setof public.orders
+drop function if exists public.get_customer_orders(text);
+
+create or replace function public.get_customer_order(p_order_id uuid)
+returns table (
+  id uuid,
+  status text,
+  created_at timestamptz,
+  total numeric,
+  items jsonb
+)
 language sql
 security definer
 stable
 set search_path = public, pg_temp
 as $$
-  select *
-  from public.orders
-  where customer_phone = btrim(p_customer_phone)
-  order by created_at desc
-  limit 20;
+  select order_row.id, order_row.status, order_row.created_at, order_row.total, order_row.items
+  from public.orders as order_row
+  where order_row.id = p_order_id;
 $$;
 
-revoke all on function public.get_customer_orders(text) from public;
-grant execute on function public.get_customer_orders(text) to anon, authenticated;
+revoke all on function public.get_customer_order(uuid) from public, anon, authenticated;
+grant execute on function public.get_customer_order(uuid) to anon, authenticated;
 
 do $$
 begin

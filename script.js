@@ -348,25 +348,34 @@ function saveCustomerOrder(order) {
 
 async function syncCustomerOrderHistory() {
   const cachedOrders = getCustomerOrders();
-  const phoneNumbers = [...new Set(cachedOrders.map(order => order.phone).filter(Boolean))];
+  const orderIds = [...new Set(cachedOrders.map(order => order.id).filter(Boolean))];
 
-  if (!phoneNumbers.length) {
-    if (cachedOrders.length) {
-      localStorage.removeItem(customerOrderStorageKey);
-      renderCustomerOrders();
-    }
+  if (!orderIds.length) {
+    localStorage.removeItem(customerOrderStorageKey);
+    renderCustomerOrders();
     return;
   }
 
   const syncedOrders = [];
 
-  for (const phone of phoneNumbers) {
-    const { data, error } = await supabaseClient.rpc("get_customer_orders", {
-      p_customer_phone: phone
+  for (const id of orderIds) {
+    const { data, error } = await supabaseClient.rpc("get_customer_order", {
+      p_order_id: id
     });
 
     if (error) {
       console.error("Customer order history could not be synced:", error);
+      const cachedOrder = cachedOrders.find(order => String(order.id) === String(id));
+      if (cachedOrder) {
+        syncedOrders.push({
+          id: cachedOrder.id,
+          reference: cachedOrder.reference,
+          status: cachedOrder.status,
+          createdAt: cachedOrder.createdAt,
+          total: cachedOrder.total,
+          items: cachedOrder.items
+        });
+      }
       continue;
     }
 
@@ -376,7 +385,6 @@ async function syncCustomerOrderHistory() {
         reference: `ECL-${String(order.id).slice(0, 8).toUpperCase()}`,
         status: order.status,
         createdAt: order.created_at,
-        phone,
         total: Number(order.total),
         items: (order.items || []).map(item => ({
           name: item.name,
@@ -467,10 +475,10 @@ checkoutForm.addEventListener("submit", async event => {
     if (error) throw new Error(error.message);
 
     const order = {
+      id: data,
       reference: `ECL-${String(data).slice(0, 8).toUpperCase()}`,
       status: "New",
       createdAt: new Date().toISOString(),
-      phone: String(formData.get("phone") || "").trim(),
       total: selectedCartItems.reduce((sum, item) => sum + item.price * item.quantity, 0),
       items: selectedCartItems.map(item => ({
         name: item.name,
