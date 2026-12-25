@@ -9,17 +9,10 @@
 <title>E-Class Restaurant & Bar</title>
 
 <!-- Link CSS -->
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 
 <body>
-
-<div class="topbar">
-  <div class="container topbar-inner">
-    <span><strong>Welcome to E-Class Restaurant & Bar</strong></span>
-    <span>Good Food • Great Service • Memorable Moments</span>
-  </div>
-</div>
 
 <header class="navbar">
   <div class="container nav-inner">
@@ -56,7 +49,7 @@
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div>
-      <span class="hero-tag">WELCOME TO E-CLASS</span>
+      <span class="hero-tag">welcome to E-Class Restaurant &amp; Bar</span>
       <h1 aria-label="Great Food. Great Moments."><span id="heroTypingFirst"></span><br><span id="heroTypingSecond"></span><span class="typing-cursor" aria-hidden="true"></span></h1>
       <p class="hero-copy">Discover delicious meals, refreshing drinks and a welcoming atmosphere. Whether you are joining us for breakfast, lunch, dinner or a special celebration, we are ready to make your visit memorable.</p>
       <div class="hero-buttons">
@@ -70,7 +63,7 @@
     </div>
   <div class="hero-visual">
   <div class="hero-food">
-    <img src="special-fried-rice.jpg" alt="Special fried rice" loading="eager" decoding="sync" fetchpriority="high">
+    <img src="images/special-fried-rice.jpg" alt="Special fried rice" loading="eager" decoding="sync" fetchpriority="high">
   </div>
 
   <div class="floating-label label-one">🍽️ Freshly prepared</div>
@@ -93,7 +86,7 @@
   <div class="container about-grid">
 
     <div class="about-visual">
-      <img src="food-and-drink.png"
+      <img src="images/food-and-drink.png"
            alt="Fried rice, chicken and refreshing juice on a restaurant table"
            loading="eager"
            decoding="sync">
@@ -101,7 +94,7 @@
 
     <div class="about-copy reveal">
 
-      <h2>A Place for Great Food and Good Company</h2>
+      <h2>Where Great Taste Meets Memorable Moments</h2>
 
       <p>
         At E-Class Restaurant & Bar, we believe that good food brings people together.
@@ -290,8 +283,9 @@
 <!-- SHOPPING CART -->
 <section class="cart-section" id="cart-area">
   <div class="container">
+    <button type="button" class="cart-modal-close" id="cartModalClose" aria-label="Close cart">×</button>
     <div class="section-heading">
-      <h2>Your Shopping Cart</h2>
+      <h2>Complete Your Order</h2>
     </div>
     <div class="cart-box">
       <div class="cart-layout">
@@ -313,13 +307,24 @@
             <span>Subtotal</span>
             <strong id="cartTotal">₦0</strong>
           </div>
-          <p class="cart-summary-note">Delivery fees are not included yet.</p>
-          <button type="button" class="btn btn-primary" id="checkoutBtn" disabled>Proceed to Order</button>
+          <p class="cart-summary-note" id="cartSummaryNote">Delivery fees are not included yet.</p>
+          <button type="button" class="btn btn-primary" id="checkoutBtn" disabled>Confirm Your Order</button>
         </aside>
       </div>
       <form id="checkoutForm" class="checkout-form" hidden>
-        <h3>Delivery Details</h3>
+        <h3>Customer Details</h3>
         <div class="form-grid">
+          <fieldset class="field full fulfillment-options">
+            <legend class="sr-only">Choose delivery or pickup</legend>
+            <label>
+              <input type="radio" name="fulfillment" value="Delivery" checked>
+              <span>Delivery</span>
+            </label>
+            <label>
+              <input type="radio" name="fulfillment" value="Pickup">
+              <span>Pickup</span>
+            </label>
+          </fieldset>
           <div class="field">
             <label for="customerName">Name *</label>
             <input id="customerName" name="name" autocomplete="name" required maxlength="120">
@@ -328,16 +333,21 @@
             <label for="customerPhone">Phone number *</label>
             <input id="customerPhone" name="phone" type="tel" autocomplete="tel" required maxlength="30">
           </div>
-          <div class="field full">
+          <div class="field full" id="customerAddressField">
             <label for="customerAddress">Delivery address *</label>
             <textarea id="customerAddress" name="address" autocomplete="street-address" required maxlength="500"></textarea>
           </div>
           <div class="field full">
             <label for="customerNotes">Order notes</label>
-            <textarea id="customerNotes" name="notes" maxlength="500" placeholder="Optional delivery instructions"></textarea>
+            <textarea id="customerNotes" name="notes" maxlength="500" placeholder="e.g. Extra pepper? No onions?"></textarea>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary" id="confirmOrderButton">Confirm Order</button>
+        <div class="checkout-actions">
+          <button type="submit" class="btn btn-primary" id="confirmOrderButton">Proceed to Order</button>
+          <a class="btn whatsapp-order-button" id="sendWhatsAppOrderButton" href="https://wa.me/2347035481636" role="button">
+            Send Order on WhatsApp
+          </a>
+        </div>
       </form>
       <div id="checkoutStatus" class="form-status" aria-live="polite"></div>
     </div>
@@ -356,26 +366,39 @@
   </div>
 </section>
 
-<section class="section" id="experience">
-  <div class="container">
-    <div class="section-heading">
-      <h2>More Than Just a Meal</h2>
-    </div>
-    <div class="experience-grid">
-      <article class="experience-card reveal"><div class="experience-icon">🍴</div><h3>Variety of Meals</h3><p>Explore a selection of food categories with choices for different tastes and occasions.</p></article>
-      <article class="experience-card reveal"><div class="experience-icon">🥂</div><h3>Drinks and Refreshments</h3><p>Complement your meal with refreshing drinks from our drinks selection.</p></article>
-      <article class="experience-card reveal"><div class="experience-icon">🎉</div><h3>Special Occasions</h3><p>Make room for memorable meals and enjoyable moments with friends and family.</p></article>
-    </div>
-  </div>
-</section>
-
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="banner reveal">
-      <div>
+      <div class="banner-copy">
         <span class="eyebrow" style="color:#b9dcff">FRESH FLAVOURS, GREAT MOMENTS</span>
-        <h2>Make Your Next Meal Special</h2>
+        <h2>Your Table of Great Flavours Awaits</h2>
         <p>Explore our menu and discover something delicious at E-Class Restaurant & Bar.</p>
+      </div>
+      <div class="banner-drinks" aria-label="Featured drinks">
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Sunrise image">
+          <img src="images/menu/sunrise.jpg" alt="Sunrise drink" loading="eager">
+        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Pina image">
+          <img src="images/pina.jpg" alt="Pina drink" loading="eager">
+        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Margarita image">
+          <img src="images/margarita.jpg" alt="Margarita" loading="eager">
+        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Mojito image">
+          <img src="images/mojito.jpg" alt="Mojito" loading="eager">
+        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Pink Lady image">
+          <img src="images/pink%20lady.jpg" alt="Pink Lady" loading="eager">
+        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Sex on the Beach image">
+          <img src="images/sex%20on%20the%20beach.jpg" alt="Sex on the Beach" loading="eager">
+        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Strawberry Daiquiri image">
+          <img src="images/strawberry%20daiquiri.jpg" alt="Strawberry Daiquiri" loading="eager">
+        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Whisky Sour image">
+          <img src="images/whisky%20sour.jpg" alt="Whisky Sour" loading="eager">
+        </button>
       </div>
     </div>
   </div>
@@ -384,23 +407,61 @@
 <section class="section" id="gallery">
   <div class="container">
     <div class="section-heading">
-      <h2>A Taste of the Experience</h2>
+      <h2>A Taste of E-Class</h2>
     </div>
-    <div class="gallery-grid">
-      <div class="gallery-tile">🍲<span>Delicious meals</span></div>
-      <div class="gallery-tile">🍛<span>Food selection</span></div>
-      <div class="gallery-tile">🥤<span>Refreshing drinks</span></div>
-      <div class="gallery-tile">🍽️<span>Dining moments</span></div>
-      <div class="gallery-tile">🎉<span>Special occasions</span></div>
+    <div class="experience-grid" id="tasteGrid">
+      <button type="button" class="experience-card experience-image-card" aria-label="View Special Fried Rice image">
+        <img src="images/special-fried-rice.jpg" alt="Special fried rice" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Shawarma image">
+        <img src="images/menu/Shawarma.jpeg" alt="Shawarma" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Assorted Meat Pepper Soup image">
+        <img src="images/menu/assorted-meat-pepper-soup.webp" alt="Assorted meat pepper soup" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Cheese Burger image">
+        <img src="images/menu/cheese-burger.webp" alt="Cheese burger" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Fajita Sandwich image">
+        <img src="images/menu/fajita-sandwich.jpg" alt="Fajita sandwich" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Chicken Wings image">
+        <img src="images/menu/chicken-wings.jpg" alt="Chicken wings" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Half Peppered Chicken image">
+        <img src="images/menu/half-peppered-chicken.jpg" alt="Half peppered chicken" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Plantain Pepper Soup image">
+        <img src="images/menu/plantain-pepper-soup.jpg" alt="Plantain pepper soup" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Oha Soup image">
+        <img src="images/menu/Oha%20soup.jpg" alt="Oha soup" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Afang Soup image">
+        <img src="images/afang%20soup.jpg" alt="Afang soup" loading="eager">
+      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View French Fries image">
+        <img src="images/french%20fries.jpg" alt="French fries" loading="eager">
+      </button>
     </div>
   </div>
 </section>
+
+<div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer" hidden>
+  <button type="button" class="gallery-lightbox-close" id="galleryLightboxClose" aria-label="Close image viewer">×</button>
+  <button type="button" class="gallery-lightbox-nav gallery-lightbox-prev" id="galleryLightboxPrev" aria-label="Previous image">‹</button>
+  <figure>
+    <img id="galleryLightboxImage" src="" alt="">
+    <figcaption id="galleryLightboxCaption"></figcaption>
+  </figure>
+  <button type="button" class="gallery-lightbox-nav gallery-lightbox-next" id="galleryLightboxNext" aria-label="Next image">›</button>
+</div>
 
 <!-- CUSTOMER REVIEWS -->
 <section class="section review-section" id="reviews">
   <div class="container">
     <div class="section-heading">
-      <h2>Share Your E-Class Experience</h2>
+      <h2>Your Experience Matters to Us</h2>
     </div>
 
     <div class="review-layout">
@@ -487,7 +548,7 @@
 <section class="section" id="contact">
   <div class="container contact-grid">
     <div class="contact-copy">
-      <h2>We Would Love to Hear From You</h2>
+      <h2>Let's Stay Connected</h2>
       <p>Have a question, enquiry or feedback? Send us a message using the form or contact the restaurant through its published contact details.</p>
       <div class="contact-card"><span>📍</span><div><b>Our Location</b><span>Add your restaurant address in the website details.</span></div></div>
     <div class="contact-card">
@@ -551,7 +612,7 @@
           <li><a href="#about">About Us</a></li>
           <li><a href="#menu">Our Menu</a></li>
           <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#gallery">Experience</a></li>
         </ul>
       </div>
       <div>
@@ -560,7 +621,7 @@
           <li><a href="#order-history">Order History</a></li>
           <li><a href="#reviews">Customer Reviews</a></li>
           <li><a href="#faq">FAQs</a></li>
-          <li><a href="#cart-area">Shopping Cart</a></li>
+          <li><a href="#cart-area">Complete Your Order</a></li>
         </ul>
       </div>
       <div>
@@ -597,7 +658,7 @@
 <div class="cart-toast" id="cartToast" role="status" aria-live="polite" aria-atomic="true" hidden>
   <div class="cart-toast-icon" aria-hidden="true">✓</div>
   <div class="cart-toast-copy">
-    <strong>Added to cart</strong>
+    <strong id="cartToastTitle">Added to cart</strong>
     <span id="cartToastMessage"></span>
   </div>
   <button type="button" id="cartToastView">View cart</button>
@@ -606,7 +667,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
 

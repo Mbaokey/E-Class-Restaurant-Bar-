@@ -176,6 +176,7 @@ const checkoutButton = document.getElementById("checkoutBtn");
 const checkoutForm = document.getElementById("checkoutForm");
 const checkoutStatus = document.getElementById("checkoutStatus");
 const confirmOrderButton = document.getElementById("confirmOrderButton");
+const sendWhatsAppOrderButton = document.getElementById("sendWhatsAppOrderButton");
 const ordersElement = document.querySelector("[data-taa-orders]");
 const customerOrderStorageKey = "eclassCustomerOrders";
 let menuProducts = [];
@@ -184,10 +185,14 @@ let cartToastTimer;
 
 function showCartToast(productName) {
   const toast = document.getElementById("cartToast");
+  const title = document.getElementById("cartToastTitle");
   const message = document.getElementById("cartToastMessage");
-  if (!toast || !message) return;
+  const viewButton = document.getElementById("cartToastView");
+  if (!toast || !title || !message || !viewButton) return;
 
+  title.textContent = "Added to cart";
   message.textContent = `${productName} was added successfully.`;
+  viewButton.textContent = "View cart";
   toast.hidden = false;
   requestAnimationFrame(() => toast.classList.add("show"));
 
@@ -205,10 +210,70 @@ function hideCartToast() {
   }, 250);
 }
 
+const galleryTiles = [...document.querySelectorAll(".gallery-tile, .experience-image-card")];
+const galleryLightbox = document.getElementById("galleryLightbox");
+const galleryLightboxImage = document.getElementById("galleryLightboxImage");
+const galleryLightboxCaption = document.getElementById("galleryLightboxCaption");
+const galleryLightboxClose = document.getElementById("galleryLightboxClose");
+const galleryLightboxPrev = document.getElementById("galleryLightboxPrev");
+const galleryLightboxNext = document.getElementById("galleryLightboxNext");
+let galleryIndex = 0;
+
+function showGalleryImage(index) {
+  galleryIndex = (index + galleryTiles.length) % galleryTiles.length;
+  const tile = galleryTiles[galleryIndex];
+  const image = tile.querySelector("img");
+  const caption = tile.querySelector("span");
+  galleryLightboxImage.src = image.src;
+  galleryLightboxImage.alt = image.alt;
+  galleryLightboxCaption.textContent = caption ? caption.textContent : (image.alt || tile.getAttribute("aria-label"));
+}
+
+function openGalleryLightbox(index) {
+  showGalleryImage(index);
+  galleryLightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+  galleryLightboxClose.focus();
+}
+
+function closeGalleryLightbox() {
+  galleryLightbox.hidden = true;
+  document.body.style.overflow = "";
+  galleryTiles[galleryIndex].focus();
+}
+
+galleryTiles.forEach((tile, index) => {
+  tile.addEventListener("click", () => openGalleryLightbox(index));
+});
+
+galleryLightboxClose.addEventListener("click", closeGalleryLightbox);
+galleryLightboxPrev.addEventListener("click", () => showGalleryImage(galleryIndex - 1));
+galleryLightboxNext.addEventListener("click", () => showGalleryImage(galleryIndex + 1));
+galleryLightbox.addEventListener("click", event => {
+  if (event.target === galleryLightbox) closeGalleryLightbox();
+});
+
+function showOrderPlacedToast(reference) {
+  const toast = document.getElementById("cartToast");
+  const title = document.getElementById("cartToastTitle");
+  const message = document.getElementById("cartToastMessage");
+  const viewButton = document.getElementById("cartToastView");
+  if (!toast || !title || !message || !viewButton) return;
+
+  title.textContent = "Order placed successfully";
+  message.textContent = `Your reference is ${reference}.`;
+  viewButton.textContent = "View order";
+  toast.hidden = false;
+  requestAnimationFrame(() => toast.classList.add("show"));
+
+  clearTimeout(cartToastTimer);
+  cartToastTimer = setTimeout(hideCartToast, 7000);
+}
+
 document.getElementById("cartToastClose").addEventListener("click", hideCartToast);
 document.getElementById("cartToastView").addEventListener("click", () => {
   hideCartToast();
-  document.getElementById("cart-area").scrollIntoView({ behavior: "smooth" });
+  openCartModal();
 });
 
 function formatProductPrice(price) {
@@ -326,8 +391,59 @@ document.getElementById("selectAllCartItems").addEventListener("change", event =
   renderCart();
 });
 
-cartButton.addEventListener("click", () => {
-  document.getElementById("cart-area").scrollIntoView({ behavior: "smooth" });
+const cartArea = document.getElementById("cart-area");
+const cartModalClose = document.getElementById("cartModalClose");
+
+function openCartModal() {
+  cartArea.classList.add("cart-modal-open");
+  cartArea.setAttribute("role", "dialog");
+  cartArea.setAttribute("aria-modal", "true");
+  document.body.style.overflow = "hidden";
+  cartModalClose.focus();
+}
+
+function closeCartModal() {
+  cartArea.classList.remove("cart-modal-open");
+  cartArea.removeAttribute("role");
+  cartArea.removeAttribute("aria-modal");
+  document.body.style.overflow = "";
+  cartButton.focus();
+}
+
+cartButton.addEventListener("click", openCartModal);
+cartModalClose.addEventListener("click", closeCartModal);
+
+cartArea.addEventListener("click", event => {
+  if (event.target === cartArea) closeCartModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (!galleryLightbox.hidden && event.key === "Escape") {
+    closeGalleryLightbox();
+  } else if (!galleryLightbox.hidden && event.key === "ArrowLeft") {
+    showGalleryImage(galleryIndex - 1);
+  } else if (!galleryLightbox.hidden && event.key === "ArrowRight") {
+    showGalleryImage(galleryIndex + 1);
+  }
+
+  if (event.key === "Escape" && cartArea.classList.contains("cart-modal-open")) {
+    closeCartModal();
+  }
+});
+
+document.addEventListener("click", event => {
+  const cartTrigger = event.target.closest('[data-taa-cart], a[href="#cart-area"]');
+  if (!cartTrigger) return;
+  event.preventDefault();
+  event.stopPropagation();
+  openCartModal();
+}, true);
+
+document.querySelectorAll('a[href="#cart-area"]').forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    openCartModal();
+  });
 });
 
 function getCustomerOrders() {
@@ -439,7 +555,84 @@ checkoutButton.addEventListener("click", () => {
   checkoutForm.hidden = false;
   checkoutStatus.textContent = "";
   checkoutStatus.className = "form-status";
-  checkoutForm.scrollIntoView({ behavior: "smooth", block: "center" });
+  checkoutForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+const customerAddressField = document.getElementById("customerAddressField");
+const customerAddress = document.getElementById("customerAddress");
+const cartSummaryNote = document.getElementById("cartSummaryNote");
+
+function updateFulfillmentFields() {
+  const fulfillment = checkoutForm.querySelector('input[name="fulfillment"]:checked')?.value || "Delivery";
+  const isPickup = fulfillment === "Pickup";
+  customerAddressField.style.display = isPickup ? "none" : "";
+  customerAddress.required = !isPickup;
+  customerAddress.disabled = isPickup;
+  cartSummaryNote.textContent = isPickup
+    ? "No delivery fee for pickup."
+    : "Delivery fees are not included yet.";
+
+  if (isPickup) {
+    customerAddress.value = "";
+  }
+}
+
+checkoutForm.querySelectorAll('input[name="fulfillment"]').forEach(option => {
+  option.addEventListener("change", updateFulfillmentFields);
+});
+
+updateFulfillmentFields();
+
+sendWhatsAppOrderButton.addEventListener("click", event => {
+  event.preventDefault();
+  const selectedCartItems = cartItems.filter(item => item.selected);
+  if (!selectedCartItems.length) {
+    checkoutStatus.textContent = "Select at least one cart item before sending your order.";
+    checkoutStatus.className = "form-status error";
+    event.preventDefault();
+    return;
+  }
+
+  if (!checkoutForm.checkValidity()) {
+    checkoutForm.reportValidity();
+    event.preventDefault();
+    return;
+  }
+
+  const formData = new FormData(checkoutForm);
+  const fulfillment = formData.get("fulfillment") || "Delivery";
+  const customerName = String(formData.get("name") || "").trim();
+  const customerPhone = String(formData.get("phone") || "").trim();
+  const deliveryAddress = fulfillment === "Pickup"
+    ? ""
+    : String(formData.get("address") || "").trim();
+  const orderNotes = String(formData.get("notes") || "").trim();
+  const total = selectedCartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+  const messageLines = [
+    "Hello E-Class Restaurant & Bar,",
+    "",
+    "I would like to place an order:",
+    ...selectedCartItems.map(item =>
+      `${item.name} x ${item.quantity} - ${formatProductPrice(item.price * item.quantity)}`
+    ),
+    "",
+    `Total: ${formatProductPrice(total)}`,
+    `Fulfillment: ${fulfillment}`,
+    `Name: ${customerName}`,
+    `Phone: ${customerPhone}`
+  ];
+
+  if (fulfillment === "Delivery") {
+    messageLines.push(`Delivery address: ${deliveryAddress}`);
+  }
+  if (orderNotes) {
+    messageLines.push(`Order notes: ${orderNotes}`);
+  }
+
+  const whatsappUrl = `https://wa.me/2347035481636?text=${encodeURIComponent(messageLines.join("\n"))}`;
+  sendWhatsAppOrderButton.href = whatsappUrl;
+  window.location.assign(whatsappUrl);
 });
 
 checkoutForm.addEventListener("submit", async event => {
@@ -452,6 +645,14 @@ checkoutForm.addEventListener("submit", async event => {
   }
 
   const formData = new FormData(checkoutForm);
+  const fulfillment = formData.get("fulfillment") || "Delivery";
+  const deliveryAddress = fulfillment === "Pickup"
+    ? "Pickup"
+    : String(formData.get("address") || "").trim();
+  const customerNotes = String(formData.get("notes") || "").trim();
+  const orderNotes = customerNotes
+    ? `Fulfillment: ${fulfillment}. ${customerNotes}`
+    : `Fulfillment: ${fulfillment}`;
   const orderItems = selectedCartItems.map(item => ({
     product_id: item.id,
     quantity: item.quantity
@@ -467,8 +668,8 @@ checkoutForm.addEventListener("submit", async event => {
     const { data, error } = await supabaseClient.rpc("place_order", {
       p_customer_name: String(formData.get("name") || "").trim(),
       p_customer_phone: String(formData.get("phone") || "").trim(),
-      p_delivery_address: String(formData.get("address") || "").trim(),
-      p_notes: String(formData.get("notes") || "").trim(),
+      p_delivery_address: deliveryAddress,
+      p_notes: orderNotes,
       p_items: orderItems
     });
 
@@ -499,10 +700,11 @@ checkoutForm.addEventListener("submit", async event => {
     renderMenuProducts(menuProducts);
     renderCustomerOrders();
     checkoutForm.reset();
+    updateFulfillmentFields();
     checkoutForm.hidden = true;
     checkoutStatus.textContent = `Order placed successfully. Your reference is ${order.reference}.`;
     checkoutStatus.className = "form-status success";
-    document.getElementById("order-history").scrollIntoView({ behavior: "smooth" });
+    showOrderPlacedToast(order.reference);
   } catch (error) {
     console.error("Order submission error:", error);
     checkoutStatus.textContent = error.message || "Your order could not be placed. Please try again.";
