@@ -980,10 +980,21 @@ const contactStatus = document.getElementById("contactStatus");
 const EMAILJS_PUBLIC_KEY = "YOUR_EMAILJS_PUBLIC_KEY";
 const EMAILJS_SERVICE_ID = "YOUR_EMAILJS_SERVICE_ID";
 const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
+const hasEmailJsConfiguration = [
+  EMAILJS_PUBLIC_KEY,
+  EMAILJS_SERVICE_ID,
+  EMAILJS_TEMPLATE_ID
+].every(value => value && !value.startsWith("YOUR_"));
 
-emailjs.init(EMAILJS_PUBLIC_KEY);
+if (hasEmailJsConfiguration) {
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+}
 
 async function sendContactEmail(formData) {
+  if (!hasEmailJsConfiguration) {
+    throw new Error("The contact email service is not configured yet.");
+  }
+
   await emailjs.send(
     EMAILJS_SERVICE_ID,
     EMAILJS_TEMPLATE_ID,
