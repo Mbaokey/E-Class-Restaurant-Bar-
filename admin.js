@@ -501,16 +501,29 @@ function subscribeToOrders() {
 }
 
 async function showAdmin(session) {
-  loginForm.hidden = Boolean(session);
-  adminArea.hidden = !session;
-
-  if (session) {
-    await Promise.all([loadAdminReviews(), loadAdminProducts(), loadAdminOrders()]);
-    subscribeToOrders();
-  } else if (ordersChannel) {
-    await ordersChannel.unsubscribe();
-    ordersChannel = null;
+  if (!session) {
+    loginForm.hidden = false;
+    adminArea.hidden = true;
+    if (ordersChannel) {
+      await ordersChannel.unsubscribe();
+      ordersChannel = null;
+    }
+    return;
   }
+
+  const { data: isAdmin, error: adminError } = await supabaseClient.rpc("is_admin");
+  if (adminError || !isAdmin) {
+    await supabaseClient.auth.signOut();
+    loginForm.hidden = false;
+    adminArea.hidden = true;
+    showStatus(loginStatus, adminError ? adminError.message : "This account is not authorized for admin access.", true);
+    return;
+  }
+
+  loginForm.hidden = true;
+  adminArea.hidden = false;
+  await Promise.all([loadAdminReviews(), loadAdminProducts(), loadAdminOrders()]);
+  subscribeToOrders();
 }
 
 productForm.addEventListener("submit", saveProduct);
@@ -532,13 +545,20 @@ loginForm.addEventListener("submit", async event => {
   event.preventDefault();
 
   const formData = new FormData(loginForm);
-  const { error } = await supabaseClient.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: formData.get("email"),
     password: formData.get("password")
   });
 
   if (error) {
     showStatus(loginStatus, error.message, true);
+    return;
+  }
+
+  const { data: isAdmin, error: adminError } = await supabaseClient.rpc("is_admin");
+  if (adminError || !isAdmin) {
+    await supabaseClient.auth.signOut();
+    showStatus(loginStatus, adminError ? adminError.message : "This account is not authorized for admin access.", true);
     return;
   }
 
@@ -583,16 +603,7 @@ async function initializeAdmin() {
     return;
   }
 
-  if (data.session) {
-    const { error: signOutError } = await supabaseClient.auth.signOut({ scope: "local" });
-    if (signOutError) {
-      console.error("Previous admin session could not be cleared:", signOutError);
-      showStatus(loginStatus, signOutError.message, true);
-      return;
-    }
-  }
-
-  showAdmin(null);
+  await showAdmin(data.session);
   supabaseClient.auth.onAuthStateChange((_event, session) => {
     showAdmin(session);
   });
