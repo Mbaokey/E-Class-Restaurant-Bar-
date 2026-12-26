@@ -826,6 +826,23 @@ button {
   outline-offset: 3px;
 }
 
+.static-gallery .experience-image-card {
+  cursor: default;
+  pointer-events: none;
+  transform: none;
+}
+
+.static-gallery .experience-image-card:hover,
+.static-gallery .experience-image-card:focus-visible {
+  transform: none;
+  outline: none;
+}
+
+.static-gallery .experience-image-card:hover img,
+.static-gallery .experience-image-card:focus-visible img {
+  transform: none;
+}
+
 .experience-image-card span {
   position: absolute;
   left: 15px;
