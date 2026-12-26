@@ -236,7 +236,7 @@ function hideCartToast() {
   }, 250);
 }
 
-const galleryTiles = [...document.querySelectorAll(".gallery-tile, .banner-drinks .experience-image-card")];
+const galleryTiles = [...document.querySelectorAll(".gallery-tile, .experience-image-card")];
 const galleryLightbox = document.getElementById("galleryLightbox");
 const galleryLightboxImage = document.getElementById("galleryLightboxImage");
 const galleryLightboxCaption = document.getElementById("galleryLightboxCaption");
