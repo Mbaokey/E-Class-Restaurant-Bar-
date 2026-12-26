@@ -93,6 +93,32 @@ if ("IntersectionObserver" in window) {
 /* FOOTER YEAR */
 document.getElementById("currentYear").textContent = new Date().getFullYear();
 
+/* LIVE HERO DATE AND TIME */
+(function startHeroLiveClock() {
+  const dateElement = document.getElementById("heroLiveDate");
+  const clockElement = document.getElementById("heroLiveClock");
+  if (!dateElement || !clockElement) return;
+
+  function updateHeroLiveClock() {
+    const now = new Date();
+    dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric"
+    }).format(now);
+    clockElement.textContent = new Intl.DateTimeFormat("en-US", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+    }).format(now);
+  }
+
+  updateHeroLiveClock();
+  setInterval(updateHeroLiveClock, 1000);
+})();
+
 /* MENU SEARCH */
 const menuSearchForm = document.getElementById("menuSearchForm");
 const menuSearchInput = document.getElementById("menuSearchInput");

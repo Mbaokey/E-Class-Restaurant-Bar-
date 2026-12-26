@@ -9,7 +9,7 @@
 <title>E-Class Restaurant & Bar</title>
 
 <!-- Link CSS -->
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=26">
 </head>
 
 <body>
@@ -49,7 +49,7 @@
 <section class="hero" id="home">
   <div class="container hero-grid">
     <div>
-      <span class="hero-tag">welcome to E-Class Restaurant &amp; Bar</span>
+      <span class="hero-tag">Welcome To E-Class Restaurant &amp; Bar</span>
       <h1 aria-label="Great Food. Great Moments."><span id="heroTypingFirst"></span><br><span id="heroTypingSecond"></span><span class="typing-cursor" aria-hidden="true"></span></h1>
       <p class="hero-copy">Discover delicious meals, refreshing drinks and a welcoming atmosphere. Whether you are joining us for breakfast, lunch, dinner or a special celebration, we are ready to make your visit memorable.</p>
       <div class="hero-buttons">
@@ -62,8 +62,12 @@
       </div>
     </div>
   <div class="hero-visual">
+    <div class="hero-live-time" role="timer" aria-live="off">
+      <span class="hero-live-date" id="heroLiveDate"></span>
+      <strong class="hero-live-clock" id="heroLiveClock"></strong>
+    </div>
   <div class="hero-food">
-    <img src="images/special-fried-rice.jpg" alt="Special fried rice" loading="eager" decoding="sync" fetchpriority="high">
+      <img src="images/menu/special-fried-rice.jpg" alt="Special fried rice" loading="eager" decoding="sync" fetchpriority="high">
   </div>
 
   <div class="floating-label label-one">🍽️ Freshly prepared</div>
@@ -86,7 +90,7 @@
   <div class="container about-grid">
 
     <div class="about-visual">
-      <img src="images/food-and-drink.png"
+      <img src="images/menu/food-and-drink.png"
            alt="Fried rice, chicken and refreshing juice on a restaurant table"
            loading="eager"
            decoding="sync">
@@ -370,36 +374,20 @@
   <div class="container">
     <div class="banner reveal">
       <div class="banner-copy">
-        <span class="eyebrow" style="color:#b9dcff">FRESH FLAVOURS, GREAT MOMENTS</span>
         <h2>Your Table of Great Flavours Awaits</h2>
         <p>Explore our menu and discover something delicious at E-Class Restaurant & Bar.</p>
       </div>
       <div class="banner-drinks" aria-label="Featured drinks">
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Sunrise image">
-          <img src="images/menu/sunrise.jpg" alt="Sunrise drink" loading="eager">
-        </button>
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Pina image">
-          <img src="images/pina.jpg" alt="Pina drink" loading="eager">
-        </button>
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Margarita image">
-          <img src="images/margarita.jpg" alt="Margarita" loading="eager">
-        </button>
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Mojito image">
-          <img src="images/mojito.jpg" alt="Mojito" loading="eager">
-        </button>
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Pink Lady image">
-          <img src="images/pink%20lady.jpg" alt="Pink Lady" loading="eager">
-        </button>
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Sex on the Beach image">
-          <img src="images/sex%20on%20the%20beach.jpg" alt="Sex on the Beach" loading="eager">
-        </button>
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Strawberry Daiquiri image">
-          <img src="images/strawberry%20daiquiri.jpg" alt="Strawberry Daiquiri" loading="eager">
-        </button>
-        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Whisky Sour image">
-          <img src="images/whisky%20sour.jpg" alt="Whisky Sour" loading="eager">
-        </button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Sunrise image"><img src="images/menu/sunrise.jpg" alt="Sunrise drink" loading="eager"></button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Pina image"><img src="images/menu/pina.jpg" alt="Pina drink" loading="eager"></button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Margarita image"><img src="images/menu/margarita.jpg" alt="Margarita" loading="eager"></button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Mojito image"><img src="images/menu/mojito.jpg" alt="Mojito" loading="eager"></button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Pink Lady image"><img src="images/menu/pink%20lady.jpg" alt="Pink Lady" loading="eager"></button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Sex on the Beach image"><img src="images/menu/sex%20on%20the%20beach.jpg" alt="Sex on the Beach" loading="eager"></button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Strawberry Daiquiri image"><img src="images/menu/strawberry%20daiquiri.jpg" alt="Strawberry Daiquiri" loading="eager"></button>
+        <button type="button" class="experience-image-card banner-drink-card" aria-label="View Whisky Sour image"><img src="images/menu/whisky%20sour.jpg" alt="Whisky Sour" loading="eager"></button>
       </div>
+      <span class="banner-drinks-eyebrow">FRESH FLAVOURS, GREAT MOMENTS</span>
     </div>
   </div>
 </section>
@@ -410,39 +398,17 @@
       <h2>A Taste of E-Class</h2>
     </div>
     <div class="experience-grid" id="tasteGrid">
-      <button type="button" class="experience-card experience-image-card" aria-label="View Special Fried Rice image">
-        <img src="images/special-fried-rice.jpg" alt="Special fried rice" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Shawarma image">
-        <img src="images/menu/Shawarma.jpeg" alt="Shawarma" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Assorted Meat Pepper Soup image">
-        <img src="images/menu/assorted-meat-pepper-soup.webp" alt="Assorted meat pepper soup" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Cheese Burger image">
-        <img src="images/menu/cheese-burger.webp" alt="Cheese burger" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Fajita Sandwich image">
-        <img src="images/menu/fajita-sandwich.jpg" alt="Fajita sandwich" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Chicken Wings image">
-        <img src="images/menu/chicken-wings.jpg" alt="Chicken wings" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Half Peppered Chicken image">
-        <img src="images/menu/half-peppered-chicken.jpg" alt="Half peppered chicken" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Plantain Pepper Soup image">
-        <img src="images/menu/plantain-pepper-soup.jpg" alt="Plantain pepper soup" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Oha Soup image">
-        <img src="images/menu/Oha%20soup.jpg" alt="Oha soup" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View Afang Soup image">
-        <img src="images/afang%20soup.jpg" alt="Afang soup" loading="eager">
-      </button>
-      <button type="button" class="experience-card experience-image-card" aria-label="View French Fries image">
-        <img src="images/french%20fries.jpg" alt="French fries" loading="eager">
-      </button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Special Fried Rice image"><img src="images/menu/special-fried-rice.jpg" alt="Special fried rice" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Shawarma image"><img src="images/menu/Shawarma.jpeg" alt="Shawarma" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Assorted Meat Pepper Soup image"><img src="images/menu/assorted-meat-pepper-soup.webp" alt="Assorted meat pepper soup" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Cheese Burger image"><img src="images/menu/cheese-burger.webp" alt="Cheese burger" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Fajita Sandwich image"><img src="images/menu/fajita-sandwich.jpg" alt="Fajita sandwich" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Chicken Wings image"><img src="images/menu/chicken-wings.jpg" alt="Chicken wings" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Half Peppered Chicken image"><img src="images/menu/half-peppered-chicken.jpg" alt="Half peppered chicken" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Plantain Pepper Soup image"><img src="images/menu/plantain-pepper-soup.jpg" alt="Plantain pepper soup" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Oha Soup image"><img src="images/menu/Oha%20soup.jpg" alt="Oha soup" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View Afang Soup image"><img src="images/menu/afang%20soup.jpg" alt="Afang soup" loading="eager"></button>
+      <button type="button" class="experience-card experience-image-card" aria-label="View French Fries image"><img src="images/menu/french%20fries.jpg" alt="French fries" loading="eager"></button>
     </div>
   </div>
 </section>
@@ -667,7 +633,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>
 

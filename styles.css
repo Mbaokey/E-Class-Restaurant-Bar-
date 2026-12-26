@@ -50,6 +50,29 @@ button {
   margin: auto;
 }
 
+.hero-live-time {
+  justify-self: center;
+  transform: translateY(-18px);
+  width: min(240px, 82%);
+  padding: 9px 12px 10px;
+}
+
+.hero-live-date {
+  font-size: .72rem;
+}
+
+.hero-live-clock {
+  font-size: 1.65rem;
+}
+
+.hero-tag {
+  max-width: 100%;
+  padding: 10px 14px;
+  font-size: .92rem;
+  letter-spacing: .5px;
+  text-align: center;
+}
+
 .section {
   padding: 85px 0;
 }
@@ -276,12 +299,15 @@ button {
 
 .hero-tag {
   display: inline-block;
-  padding: 8px 15px;
+  padding: 12px 20px;
   border-radius: 50px;
-  background: #ffffff18;
-  border: 1px solid #ffffff35;
-  font-size: .8rem;
-  letter-spacing: 1.5px;
+  background: rgba(255, 255, 255, .96);
+  border: 1px solid rgba(255, 255, 255, .95);
+  color: var(--blue);
+  box-shadow: 0 10px 28px rgba(0, 32, 78, .16);
+  font-size: 1.05rem;
+  line-height: 1.2;
+  letter-spacing: .8px;
   font-weight: 800;
   margin-bottom: 23px;
 }
@@ -321,9 +347,48 @@ button {
 
 .hero-visual {
   position: relative;
-  min-height: 370px;
+  min-height: 440px;
   display: grid;
+  grid-template-rows: auto 330px;
+  gap: 8px;
+  align-content: start;
   place-items: center;
+}
+
+.hero-live-time {
+  position: relative;
+  justify-self: end;
+  transform: translateY(-24px);
+  z-index: 3;
+  width: min(290px, 82%);
+  padding: 11px 18px 12px;
+  border: 2px solid #55d7ff;
+  border-radius: 22px;
+  background: #08345f;
+  color: white;
+  box-shadow: 0 12px 28px rgba(0, 32, 78, .24);
+  text-align: center;
+}
+
+.hero-live-date,
+.hero-live-clock {
+  display: block;
+}
+
+.hero-live-date {
+  margin-bottom: 3px;
+  font-size: .82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hero-live-clock {
+  color: #53dcff;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-food {
@@ -598,6 +663,27 @@ button {
 }
 
 @media (max-width: 540px) {
+  .banner-drinks-eyebrow {
+    font-size: .72rem;
+    letter-spacing: 1.4px;
+  }
+
+  .hero-visual {
+    min-height: 360px;
+  }
+
+  .hero-live-time {
+    justify-self: center;
+  }
+
+  .hero-live-date {
+    font-size: .68rem;
+  }
+
+  .hero-live-clock {
+    font-size: 1.45rem;
+  }
+
   .menu-search-controls {
     grid-template-columns: 1fr;
   }
@@ -764,6 +850,20 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 30px;
+  flex-wrap: wrap;
+}
+
+.banner-drinks-eyebrow {
+  flex-basis: 100%;
+  margin: -10px 0 0;
+  color: #d8efff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(.9rem, 1.5vw, 1.15rem);
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  text-align: right;
+  text-shadow: 0 2px 10px rgba(0, 32, 78, .35);
 }
 
 .banner h2 {
@@ -1431,8 +1531,62 @@ button {
 }
 
 .admin-products,
-.admin-reviews-section {
+.admin-reviews-section,
+.admin-orders-section {
   margin-top: 40px;
+}
+
+.admin-collapsible {
+  border: 1px solid #dce8f6;
+  border-radius: 18px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(7, 59, 120, 0.06);
+}
+
+.admin-collapsible-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 92px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  background: var(--pale);
+  color: var(--blue);
+}
+
+.admin-collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+
+.admin-collapsible-summary h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.2;
+  color: var(--blue);
+}
+
+.admin-collapsible-summary p {
+  margin-top: 6px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.admin-collapsible-arrow {
+  flex-shrink: 0;
+  font-size: 1.8rem;
+  font-weight: 900;
+  transition: transform 0.25s ease;
+}
+
+.admin-collapsible[open] .admin-collapsible-arrow {
+  transform: rotate(180deg);
+}
+
+.admin-collapsible-content {
+  padding: 24px;
+  border-top: 1px solid #dce8f6;
 }
 
 .admin-review-queue-actions {
@@ -1896,7 +2050,9 @@ button {
   }
 
   .hero-visual {
-    min-height: 320px;
+    min-height: 400px;
+    grid-template-rows: auto 300px;
+    transform: translateY(-10px);
   }
 
   .hero-food {
@@ -1915,6 +2071,12 @@ button {
     padding: 35px;
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .banner-drinks-eyebrow {
+    width: 100%;
+    margin: 6px 0 0;
+    text-align: center;
   }
 
   .banner-drinks {
